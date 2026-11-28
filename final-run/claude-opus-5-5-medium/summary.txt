@@ -1,0 +1,9 @@
+Model: claude-opus-5-5-medium
+API model: claude-opus-5-5
+
+Run 1: pending
+Run 2: pending
+Run 3: pending
+
+Completed runs: 0/3
+Average final score: pending

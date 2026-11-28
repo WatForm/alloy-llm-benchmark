@@ -1,0 +1,408 @@
+{
+  "models": {
+    "claude-fable-5-2-medium": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "claude-haiku-5-5-medium": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "claude-opus-5-5-medium": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "claude-sonnet-5-5-medium": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "gemini-4-argon-medium": {
+      "average_score": 86.2,
+      "completed_runs": 3,
+      "runs": [
+        {
+          "display_score": "90.2",
+          "final_score_file": "gemini-4-argon-medium/run-1/final_score.txt",
+          "raw_overall": "2253/2343",
+          "run": 1,
+          "score": 90.2298850575,
+          "scores_file": "gemini-4-argon-medium/run-1/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "85.8",
+          "final_score_file": "gemini-4-argon-medium/run-2/final_score.txt",
+          "raw_overall": "2028/2344",
+          "run": 2,
+          "score": 85.8103448276,
+          "scores_file": "gemini-4-argon-medium/run-2/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "82.5",
+          "final_score_file": "gemini-4-argon-medium/run-3/final_score.txt",
+          "raw_overall": "2195/2395",
+          "run": 3,
+          "score": 82.5287356322,
+          "scores_file": "gemini-4-argon-medium/run-3/scores.txt",
+          "status": "complete"
+        }
+      ]
+    },
+    "gemini-4-carbon-medium": {
+      "average_score": 98.7,
+      "completed_runs": 3,
+      "runs": [
+        {
+          "display_score": "99.8",
+          "final_score_file": "gemini-4-carbon-medium/run-1/final_score.txt",
+          "raw_overall": "2365/2367",
+          "run": 1,
+          "score": 99.7701149425,
+          "scores_file": "gemini-4-carbon-medium/run-1/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "96.7",
+          "final_score_file": "gemini-4-carbon-medium/run-2/final_score.txt",
+          "raw_overall": "2345/2357",
+          "run": 2,
+          "score": 96.6666666667,
+          "scores_file": "gemini-4-carbon-medium/run-2/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "99.7",
+          "final_score_file": "gemini-4-carbon-medium/run-3/final_score.txt",
+          "raw_overall": "2358/2359",
+          "run": 3,
+          "score": 99.6896551724,
+          "scores_file": "gemini-4-carbon-medium/run-3/scores.txt",
+          "status": "complete"
+        }
+      ]
+    },
+    "gemini-4-hydrogen-medium": {
+      "average_score": 99.0,
+      "completed_runs": 3,
+      "runs": [
+        {
+          "display_score": "99.1",
+          "final_score_file": "gemini-4-hydrogen-medium/run-1/final_score.txt",
+          "raw_overall": "2328/2369",
+          "run": 1,
+          "score": 99.1183908046,
+          "scores_file": "gemini-4-hydrogen-medium/run-1/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "98.7",
+          "final_score_file": "gemini-4-hydrogen-medium/run-2/final_score.txt",
+          "raw_overall": "2310/2353",
+          "run": 2,
+          "score": 98.6931034483,
+          "scores_file": "gemini-4-hydrogen-medium/run-2/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "99.2",
+          "final_score_file": "gemini-4-hydrogen-medium/run-3/final_score.txt",
+          "raw_overall": "2330/2370",
+          "run": 3,
+          "score": 99.2333333333,
+          "scores_file": "gemini-4-hydrogen-medium/run-3/scores.txt",
+          "status": "complete"
+        }
+      ]
+    },
+    "gemini-4-neon-medium": {
+      "average_score": 99.8,
+      "completed_runs": 3,
+      "runs": [
+        {
+          "display_score": "99.7",
+          "final_score_file": "gemini-4-neon-medium/run-1/final_score.txt",
+          "raw_overall": "2372/2373",
+          "run": 1,
+          "score": 99.6896551724,
+          "scores_file": "gemini-4-neon-medium/run-1/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "99.7",
+          "final_score_file": "gemini-4-neon-medium/run-2/final_score.txt",
+          "raw_overall": "2375/2376",
+          "run": 2,
+          "score": 99.6896551724,
+          "scores_file": "gemini-4-neon-medium/run-2/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "100.0",
+          "final_score_file": "gemini-4-neon-medium/run-3/final_score.txt",
+          "raw_overall": "2373/2373",
+          "run": 3,
+          "score": 100.0,
+          "scores_file": "gemini-4-neon-medium/run-3/scores.txt",
+          "status": "complete"
+        }
+      ]
+    },
+    "gpt-6-luna-low": {
+      "average_score": 87.9,
+      "completed_runs": 3,
+      "runs": [
+        {
+          "display_score": "88.4",
+          "final_score_file": "gpt-6-luna-low/run-1/final_score.txt",
+          "raw_overall": "1990/2257",
+          "run": 1,
+          "score": 88.3662591432,
+          "scores_file": "gpt-6-luna-low/run-1/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "91.1",
+          "final_score_file": "gpt-6-luna-low/run-2/final_score.txt",
+          "raw_overall": "2064/2311",
+          "run": 2,
+          "score": 91.0754440961,
+          "scores_file": "gpt-6-luna-low/run-2/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "84.3",
+          "final_score_file": "gpt-6-luna-low/run-3/final_score.txt",
+          "raw_overall": "1997/2271",
+          "run": 3,
+          "score": 84.3030512017,
+          "scores_file": "gpt-6-luna-low/run-3/scores.txt",
+          "status": "complete"
+        }
+      ]
+    },
+    "gpt-6-luna-max": {
+      "average_score": 97.2,
+      "completed_runs": 3,
+      "runs": [
+        {
+          "display_score": "98.7",
+          "final_score_file": "gpt-6-luna-max/run-1/final_score.txt",
+          "raw_overall": "2304/2353",
+          "run": 1,
+          "score": 98.7275862069,
+          "scores_file": "gpt-6-luna-max/run-1/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "95.3",
+          "final_score_file": "gpt-6-luna-max/run-2/final_score.txt",
+          "raw_overall": "2229/2342",
+          "run": 2,
+          "score": 95.3018120352,
+          "scores_file": "gpt-6-luna-max/run-2/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "97.5",
+          "final_score_file": "gpt-6-luna-max/run-3/final_score.txt",
+          "raw_overall": "2281/2354",
+          "run": 3,
+          "score": 97.5336206897,
+          "scores_file": "gpt-6-luna-max/run-3/scores.txt",
+          "status": "complete"
+        }
+      ]
+    },
+    "gpt-6-luna-medium": {
+      "average_score": 93.6,
+      "completed_runs": 3,
+      "runs": [
+        {
+          "display_score": "95.3",
+          "final_score_file": "gpt-6-luna-medium/run-1/final_score.txt",
+          "raw_overall": "2228/2309",
+          "run": 1,
+          "score": 95.3010344828,
+          "scores_file": "gpt-6-luna-medium/run-1/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "93.9",
+          "final_score_file": "gpt-6-luna-medium/run-2/final_score.txt",
+          "raw_overall": "2224/2345",
+          "run": 2,
+          "score": 93.936091954,
+          "scores_file": "gpt-6-luna-medium/run-2/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "91.6",
+          "final_score_file": "gpt-6-luna-medium/run-3/final_score.txt",
+          "raw_overall": "2214/2352",
+          "run": 3,
+          "score": 91.5974712644,
+          "scores_file": "gpt-6-luna-medium/run-3/scores.txt",
+          "status": "complete"
+        }
+      ]
+    },
+    "gpt-6.1-terra-medium": {
+      "average_score": 100.0,
+      "completed_runs": 3,
+      "runs": [
+        {
+          "display_score": "99.9",
+          "final_score_file": "gpt-6.1-terra-medium/run-1/final_score.txt",
+          "raw_overall": "2365/2366",
+          "run": 1,
+          "score": 99.8850574713,
+          "scores_file": "gpt-6.1-terra-medium/run-1/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "100.0",
+          "final_score_file": "gpt-6.1-terra-medium/run-2/final_score.txt",
+          "raw_overall": "2356/2356",
+          "run": 2,
+          "score": 100.0,
+          "scores_file": "gpt-6.1-terra-medium/run-2/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "100.0",
+          "final_score_file": "gpt-6.1-terra-medium/run-3/final_score.txt",
+          "raw_overall": "2359/2359",
+          "run": 3,
+          "score": 100.0,
+          "scores_file": "gpt-6.1-terra-medium/run-3/scores.txt",
+          "status": "complete"
+        }
+      ]
+    },
+    "gpt-6.2-astra-medium": {
+      "average_score": 100.0,
+      "completed_runs": 3,
+      "runs": [
+        {
+          "display_score": "100.0",
+          "final_score_file": "gpt-6.2-astra-medium/run-1/final_score.txt",
+          "raw_overall": "2365/2365",
+          "run": 1,
+          "score": 100.0,
+          "scores_file": "gpt-6.2-astra-medium/run-1/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "100.0",
+          "final_score_file": "gpt-6.2-astra-medium/run-2/final_score.txt",
+          "raw_overall": "2369/2369",
+          "run": 2,
+          "score": 100.0,
+          "scores_file": "gpt-6.2-astra-medium/run-2/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "100.0",
+          "final_score_file": "gpt-6.2-astra-medium/run-3/final_score.txt",
+          "raw_overall": "2369/2369",
+          "run": 3,
+          "score": 100.0,
+          "scores_file": "gpt-6.2-astra-medium/run-3/scores.txt",
+          "status": "complete"
+        }
+      ]
+    },
+    "gpt-6.2-sol-medium": {
+      "average_score": 100.0,
+      "completed_runs": 3,
+      "runs": [
+        {
+          "display_score": "100.0",
+          "final_score_file": "gpt-6.2-sol-medium/run-1/final_score.txt",
+          "raw_overall": "2360/2360",
+          "run": 1,
+          "score": 100.0,
+          "scores_file": "gpt-6.2-sol-medium/run-1/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "100.0",
+          "final_score_file": "gpt-6.2-sol-medium/run-2/final_score.txt",
+          "raw_overall": "2354/2354",
+          "run": 2,
+          "score": 100.0,
+          "scores_file": "gpt-6.2-sol-medium/run-2/scores.txt",
+          "status": "complete"
+        },
+        {
+          "display_score": "100.0",
+          "final_score_file": "gpt-6.2-sol-medium/run-3/final_score.txt",
+          "raw_overall": "2367/2367",
+          "run": 3,
+          "score": 100.0,
+          "scores_file": "gpt-6.2-sol-medium/run-3/scores.txt",
+          "status": "complete"
+        }
+      ]
+    }
+  },
+  "runs_per_model": 3,
+  "updated_at": "2026-11-28T17:20:21+08:00"
+}

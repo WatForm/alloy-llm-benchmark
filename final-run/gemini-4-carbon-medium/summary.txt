@@ -1,0 +1,9 @@
+Model: gemini-4-carbon-medium
+API model: gemini-4-carbon
+
+Run 1: 99.8/100 (raw overall 2365/2367)
+Run 2: 96.7/100 (raw overall 2345/2357)
+Run 3: 99.7/100 (raw overall 2358/2359)
+
+Completed runs: 3/3
+Average final score: 98.7/100

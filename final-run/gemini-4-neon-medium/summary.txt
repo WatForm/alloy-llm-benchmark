@@ -1,0 +1,9 @@
+Model: gemini-4-neon-medium
+API model: gemini-4-neon
+
+Run 1: 99.7/100 (raw overall 2372/2373)
+Run 2: 99.7/100 (raw overall 2375/2376)
+Run 3: 100.0/100 (raw overall 2373/2373)
+
+Completed runs: 3/3
+Average final score: 99.8/100

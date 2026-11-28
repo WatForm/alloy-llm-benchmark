@@ -1,0 +1,9 @@
+Model: gpt-6.1-terra-medium
+API model: gpt-6.1-terra
+
+Run 1: 99.9/100 (raw overall 2365/2366)
+Run 2: 100.0/100 (raw overall 2356/2356)
+Run 3: 100.0/100 (raw overall 2359/2359)
+
+Completed runs: 3/3
+Average final score: 100.0/100

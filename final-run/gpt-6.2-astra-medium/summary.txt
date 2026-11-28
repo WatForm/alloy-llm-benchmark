@@ -1,0 +1,9 @@
+Model: gpt-6.2-astra-medium
+API model: gpt-6.2-astra
+
+Run 1: 100.0/100 (raw overall 2365/2365)
+Run 2: 100.0/100 (raw overall 2369/2369)
+Run 3: 100.0/100 (raw overall 2369/2369)
+
+Completed runs: 3/3
+Average final score: 100.0/100

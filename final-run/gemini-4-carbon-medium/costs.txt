@@ -1,0 +1,6 @@
+Gemini API usage priced at published Standard paid-tier rates (USD, 2026-11-28)
+Unpriced requests lack reported usage or supported pricing.
+
+Run 1: $1.625986 priced subtotal (priced requests = 34, unpriced requests = 224)
+Run 2: $1.00418 priced subtotal (priced requests = 32, unpriced requests = 1)
+Run 3: $1.170494 priced subtotal (priced requests = 31, unpriced requests = 29)

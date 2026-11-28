@@ -1,0 +1,9 @@
+Model: gemini-4-argon-medium
+API model: gemini-4-argon
+
+Run 1: 90.2/100 (raw overall 2253/2343)
+Run 2: 85.8/100 (raw overall 2028/2344)
+Run 3: 82.5/100 (raw overall 2195/2395)
+
+Completed runs: 3/3
+Average final score: 86.2/100

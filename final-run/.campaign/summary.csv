@@ -1,0 +1,15 @@
+model,run_1,run_2,run_3,average
+gpt-6-luna-low,88.4,91.1,84.3,87.9
+gpt-6.2-astra-medium,100.0,100.0,100.0,100.0
+gpt-6.2-sol-medium,100.0,100.0,100.0,100.0
+gpt-6.1-terra-medium,99.9,100.0,100.0,100.0
+gpt-6-luna-max,98.7,95.3,97.5,97.2
+claude-fable-5-2-medium,,,,
+claude-opus-5-5-medium,,,,
+claude-sonnet-5-5-medium,,,,
+claude-haiku-5-5-medium,,,,
+gpt-6-luna-medium,95.3,93.9,91.6,93.6
+gemini-4-hydrogen-medium,99.1,98.7,99.2,99.0
+gemini-4-neon-medium,99.7,99.7,100.0,99.8
+gemini-4-carbon-medium,99.8,96.7,99.7,98.7
+gemini-4-argon-medium,90.2,85.8,82.5,86.2

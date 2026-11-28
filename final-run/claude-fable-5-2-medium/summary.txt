@@ -1,0 +1,9 @@
+Model: claude-fable-5-2-medium
+API model: claude-fable-5-2
+
+Run 1: pending
+Run 2: pending
+Run 3: pending
+
+Completed runs: 0/3
+Average final score: pending

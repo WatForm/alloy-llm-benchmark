@@ -1,0 +1,9 @@
+Model: gpt-6.2-sol-medium
+API model: gpt-6.2-sol
+
+Run 1: 100.0/100 (raw overall 2360/2360)
+Run 2: 100.0/100 (raw overall 2354/2354)
+Run 3: 100.0/100 (raw overall 2367/2367)
+
+Completed runs: 3/3
+Average final score: 100.0/100

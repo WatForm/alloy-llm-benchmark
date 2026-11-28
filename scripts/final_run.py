@@ -10,6 +10,7 @@ descriptions that do not yet have a final .als output.
 from __future__ import annotations
 
 import argparse
+import ast
 import csv
 from datetime import datetime
 import fcntl
@@ -27,18 +28,27 @@ import tempfile
 import time
 from typing import TextIO
 
+from anthropic_usage import cost_report as anthropic_cost_report
 from final_score import final_score, parse_scores
+from gemini_usage import cost_report as gemini_cost_report
 from llm import MODEL_CONFIGS, PROVIDER_KEY_FILES
+from openai_usage import cost_report as openai_cost_report
 from syntax_utils import require_java_for_version
 
 
 DEFAULT_RUN_COUNT = 3
+DEFAULT_CAMPAIGN_ROOT = Path("final-run")
 DEFAULT_PHASE_ATTEMPTS = 3
 DEFAULT_CAMPAIGN_PASSES = 2
 DEFAULT_RETRY_DELAY_SECONDS = 30.0
 DEFAULT_HEARTBEAT_SECONDS = 60.0
 DEFAULT_SCORE_WORKERS = 4
 MANIFEST_VERSION = 1
+COST_REPORTS = {
+    "openai": openai_cost_report,
+    "anthropic": anthropic_cost_report,
+    "gemini": gemini_cost_report,
+}
 OVERALL_RE = re.compile(r"^OVERALL TOTAL: (\d+)/(\d+)$", re.MULTILINE)
 FINAL_SCORE_RE = re.compile(r"^\d+(?:\.\d+)?$")
 
@@ -85,7 +95,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--root",
         type=Path,
-        default=Path("finalRun"),
+        default=DEFAULT_CAMPAIGN_ROOT,
         help="Campaign output directory, relative to the repository root by default.",
     )
     parser.add_argument(
@@ -98,7 +108,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--models",
         nargs="+",
         choices=sorted(MODEL_CONFIGS),
-        help="Run only these aliases. A new campaign records only the selected aliases.",
+        help="Select model aliases. Generate-only can add aliases to an existing campaign.",
     )
     parser.add_argument(
         "--run-numbers",
@@ -141,6 +151,17 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_HEARTBEAT_SECONDS,
         help=f"Progress heartbeat interval for quiet subprocesses (default: {DEFAULT_HEARTBEAT_SECONDS}).",
     )
+    phase = parser.add_mutually_exclusive_group()
+    phase.add_argument(
+        "--generate-only",
+        action="store_true",
+        help="Save LLM outputs and syntax repair attempts, without semantic scoring.",
+    )
+    phase.add_argument(
+        "--score-only",
+        action="store_true",
+        help="Score saved outputs in an existing campaign without making model calls.",
+    )
     parser.add_argument(
         "--allow-input-changes",
         action="store_true",
@@ -166,6 +187,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 def resolve_repo_path(repo_root: Path, value: Path) -> Path:
     return value.resolve() if value.is_absolute() else (repo_root / value).resolve()
+
+
+def campaign_state_dir(root: Path) -> Path:
+    state = root / ".campaign"
+    if not state.exists() and ((root / "manifest.json").is_file() or (root / ".campaign.lock").is_file()):
+        return root
+    return state
 
 
 def resolve_child_python(repo_root: Path, requested: Path | None) -> Path:
@@ -230,8 +258,9 @@ def validate_runtime(
     repo_root: Path,
     child_python: Path,
     models: list[str],
+    args: argparse.Namespace,
 ) -> None:
-    providers = {MODEL_CONFIGS[model]["provider"] for model in models}
+    providers = set() if args.score_only else {MODEL_CONFIGS[model]["provider"] for model in models}
     for provider in sorted(providers):
         key_path = repo_root / "secret" / PROVIDER_KEY_FILES[provider]
         if not key_path.exists() or not key_path.read_text(encoding="utf-8").strip():
@@ -250,8 +279,9 @@ def validate_runtime(
                 f"The OpenAI package is unavailable in {child_python}: {result.stderr.strip()}"
             )
 
-    require_java_for_version(17, "generation and scoring", require_javac=True)
-    require_java_for_version(8, "CompoSAT scoring")
+    require_java_for_version(17, "Alloy syntax and scoring", require_javac=not args.generate_only)
+    if not args.generate_only:
+        require_java_for_version(8, "CompoSAT scoring")
 
 
 def campaign_input_files(repo_root: Path) -> list[Path]:
@@ -282,12 +312,25 @@ def campaign_input_files(repo_root: Path) -> list[Path]:
     return sorted(set(paths), key=lambda path: str(path.relative_to(repo_root)))
 
 
-def input_digest(repo_root: Path) -> str:
+def input_digest(repo_root: Path, *, include_model_configs: bool = True) -> str:
     digest = hashlib.sha256()
     for path in campaign_input_files(repo_root):
         relative = str(path.relative_to(repo_root)).encode("utf-8")
         digest.update(len(relative).to_bytes(4, "big"))
         digest.update(relative)
+        if not include_model_configs and relative == b"scripts/llm.py":
+            source = path.read_text(encoding="utf-8")
+            for statement in ast.parse(source).body:
+                if isinstance(statement, ast.Assign) and any(
+                    isinstance(target, ast.Name) and target.id == "MODEL_CONFIGS"
+                    for target in statement.targets
+                ):
+                    lines = source.splitlines(keepends=True)
+                    digest.update("".join(lines[: statement.lineno - 1] + lines[statement.end_lineno :]).encode())
+                    break
+            else:
+                raise RuntimeError("MODEL_CONFIGS not found in scripts/llm.py")
+            continue
         with path.open("rb") as handle:
             while chunk := handle.read(1024 * 1024):
                 digest.update(chunk)
@@ -310,6 +353,7 @@ def build_manifest(
         "description_names": [path.stem for path in descriptions],
         "python": str(child_python),
         "input_sha256": digest,
+        "model_configs_hashed_separately": True,
     }
 
 
@@ -560,6 +604,13 @@ def run_phase_with_retries(
     raise PhaseFailure(f"{phase} exhausted {args.phase_attempts} attempt(s)")
 
 
+def write_model_costs(root: Path, manifest: dict, model: str) -> Path:
+    path = root / model / "costs.txt"
+    provider = manifest["model_configs"][model]["provider"]
+    atomic_write_text(path, COST_REPORTS[provider](root, manifest, model))
+    return path
+
+
 def score_report_values(report: Path) -> tuple[float, str]:
     exact_score = final_score(parse_scores(report))
     overall_match = OVERALL_RE.search(report.read_text(encoding="utf-8", errors="replace"))
@@ -687,13 +738,14 @@ def write_summaries(root: Path, manifest: dict) -> dict[str, list[dict]]:
             "average_score": round(final_average, 1) if final_average is not None else None,
         }
 
-    atomic_write_text(root / "summary.txt", "\n".join(top_lines) + "\n")
-    csv_path = root / "summary.csv"
+    state_dir = campaign_state_dir(root)
+    atomic_write_text(state_dir / "summary.txt", "\n".join(top_lines) + "\n")
+    csv_path = state_dir / "summary.csv"
     temporary_csv = csv_path.with_name(f".{csv_path.name}.tmp")
     with temporary_csv.open("w", encoding="utf-8", newline="") as handle:
         csv.writer(handle).writerows(csv_rows)
     os.replace(temporary_csv, csv_path)
-    atomic_write_json(root / "summary.json", summary_json)
+    atomic_write_json(state_dir / "summary.json", summary_json)
     return results
 
 
@@ -712,7 +764,7 @@ def execute_job(
     run_dir = root / model / f"run-{run_number}"
     run_dir.mkdir(parents=True, exist_ok=True)
     job_key = f"{model}/run-{run_number}"
-    state_path = root / "progress.json"
+    state_path = campaign_state_dir(root) / "progress.json"
     outputs = expected_final_outputs(run_dir, descriptions)
     report = run_dir / "scores.txt"
     final_score_path = run_dir / "final_score.txt"
@@ -722,7 +774,15 @@ def execute_job(
 
     try:
         generation_elapsed = 0.0
-        if missing_descriptions(run_dir, descriptions):
+        missing = missing_descriptions(run_dir, descriptions)
+        if missing and args.score_only:
+            raise PhaseFailure(f"generate outputs first; {len(missing)} description(s) missing")
+        if missing:
+            generation_env = child_env
+            provider = MODEL_CONFIGS[model]["provider"]
+            if provider in COST_REPORTS:
+                usage_env = f"ALLOY_{provider.upper()}_USAGE_DIR"
+                generation_env = child_env | {usage_env: str(run_dir / f"{provider}_usage")}
             generation_elapsed = generate_missing_outputs(
                 model,
                 run_number,
@@ -730,7 +790,7 @@ def execute_job(
                 descriptions,
                 child_python,
                 repo_root,
-                child_env,
+                generation_env,
                 args,
                 campaign_log,
             )
@@ -741,8 +801,13 @@ def execute_job(
             job_key,
             generation="complete",
             generated_outputs=len(outputs),
-            generation_elapsed_seconds=round(generation_elapsed, 3),
+            **({"generation_elapsed_seconds": round(generation_elapsed, 3)} if missing else {}),
         )
+
+        if args.generate_only:
+            update_job_state(state_path, job_key, status="generated", error=None)
+            campaign_log.emit(f"[{job_key}] generation complete")
+            return True
 
         if not report_is_complete(report, len(descriptions), outputs):
             # Old CompoSAT extracts about 155 MB of native libraries into its
@@ -849,8 +914,11 @@ def job_is_complete(
     run_number: int,
     root: Path,
     descriptions: list[Path],
+    generate_only: bool = False,
 ) -> bool:
     run_dir = root / model / f"run-{run_number}"
+    if generate_only:
+        return not missing_descriptions(run_dir, descriptions)
     outputs = expected_final_outputs(run_dir, descriptions)
     report = run_dir / "scores.txt"
     final_path = run_dir / "final_score.txt"
@@ -885,21 +953,24 @@ def main() -> int:
     root = resolve_repo_path(repo_root, args.root)
     child_python = resolve_child_python(repo_root, args.python)
     descriptions = validate_repo_layout(repo_root)
-    requested_models = args.models or list(MODEL_CONFIGS)
-    requested_run_numbers = args.run_numbers or list(range(1, args.runs + 1))
+    state_dir = campaign_state_dir(root)
+    manifest_path = state_dir / "manifest.json"
+    existing_manifest = load_manifest(manifest_path) if manifest_path.is_file() else None
+    requested_models = args.models or (existing_manifest["models"] if existing_manifest else list(MODEL_CONFIGS))
+    run_count = int(existing_manifest["runs_per_model"]) if existing_manifest else args.runs
+    requested_run_numbers = args.run_numbers or list(range(1, run_count + 1))
     if len(set(requested_models)) != len(requested_models):
         raise SystemExit("--models contains duplicates")
     if len(set(requested_run_numbers)) != len(requested_run_numbers):
         raise SystemExit("--run-numbers contains duplicates")
-    if any(number < 1 or number > args.runs for number in requested_run_numbers):
-        raise SystemExit(f"--run-numbers must be between 1 and {args.runs}")
+    if any(number < 1 or number > run_count for number in requested_run_numbers):
+        raise SystemExit(f"--run-numbers must be between 1 and {run_count}")
 
     if args.dry_run:
         print_dry_run(root, requested_models, requested_run_numbers)
         return 0
 
     if args.summarize_only:
-        manifest_path = root / "manifest.json"
         if not manifest_path.exists():
             raise SystemExit(f"Campaign manifest not found: {manifest_path}")
         manifest = load_manifest(manifest_path)
@@ -907,16 +978,20 @@ def main() -> int:
         print(f"Summaries rebuilt under {root}")
         return 0
 
-    validate_runtime(repo_root, child_python, requested_models)
+    if args.score_only and existing_manifest is None:
+        raise RuntimeError(f"Campaign manifest not found at {manifest_path}; generate outputs first")
+
+    campaign_models = existing_manifest["models"] if existing_manifest else requested_models
+    validate_runtime(repo_root, child_python, args.models or campaign_models, args)
     if args.preflight_only:
         print(
-            f"Preflight OK: {len(requested_models)} model(s), {len(descriptions)} descriptions, "
+            f"Preflight OK: {len(args.models or campaign_models)} model(s), {len(descriptions)} descriptions, "
             f"Python={child_python}"
         )
         return 0
 
-    root.mkdir(parents=True, exist_ok=True)
-    lock_path = root / ".campaign.lock"
+    state_dir.mkdir(parents=True, exist_ok=True)
+    lock_path = state_dir / ".campaign.lock"
     with lock_path.open("a+", encoding="utf-8") as lock_handle:
         try:
             fcntl.flock(lock_handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -924,12 +999,12 @@ def main() -> int:
             print(f"Another final-run process already holds {lock_path}", file=sys.stderr)
             return 2
 
-        campaign_log = CampaignLog(root / "orchestrator.log")
+        campaign_log = CampaignLog(state_dir / "orchestrator.log")
         try:
-            manifest_path = root / "manifest.json"
-            current_digest = input_digest(repo_root)
             if manifest_path.exists():
                 manifest = load_manifest(manifest_path)
+                separate_configs = manifest.get("model_configs_hashed_separately", False)
+                current_digest = input_digest(repo_root, include_model_configs=not separate_configs)
                 validate_manifest(
                     manifest,
                     descriptions,
@@ -939,9 +1014,19 @@ def main() -> int:
                 campaign_models = list(manifest["models"])
                 run_count = int(manifest["runs_per_model"])
                 if args.models:
-                    unknown = sorted(set(args.models) - set(campaign_models))
-                    if unknown:
-                        raise RuntimeError(f"Models are not part of this campaign: {unknown}")
+                    new_models = [model for model in args.models if model not in campaign_models]
+                    if new_models:
+                        if not args.generate_only:
+                            raise RuntimeError(f"Use --generate-only to add models to this campaign: {new_models}")
+                        conflicts = [model for model in new_models if (root / model).exists()]
+                        if conflicts:
+                            raise RuntimeError(f"Model directories already exist outside the manifest: {conflicts}")
+                        campaign_models.extend(new_models)
+                        manifest["models"] = campaign_models
+                        manifest["model_configs"].update({model: MODEL_CONFIGS[model] for model in new_models})
+                        (state_dir / "COMPLETE").unlink(missing_ok=True)
+                        atomic_write_json(manifest_path, manifest)
+                        campaign_log.emit(f"Added models to campaign: {', '.join(new_models)}")
                     selected_models = args.models
                 else:
                     selected_models = campaign_models
@@ -960,6 +1045,7 @@ def main() -> int:
                         lock_path.name,
                         "orchestrator.log",
                         ".manifest.json.tmp",
+                        state_dir.name if state_dir != root else lock_path.name,
                     }
                     unexpected = sorted(path.name for path in root.iterdir() if path.name not in allowed)
                     if unexpected:
@@ -975,7 +1061,7 @@ def main() -> int:
                     run_count,
                     descriptions,
                     child_python,
-                    current_digest,
+                    input_digest(repo_root, include_model_configs=False),
                 )
                 atomic_write_json(manifest_path, manifest)
                 campaign_log.emit(
@@ -988,6 +1074,8 @@ def main() -> int:
             write_summaries(root, manifest)
 
             child_env = os.environ.copy()
+            for provider in COST_REPORTS:
+                child_env.pop(f"ALLOY_{provider.upper()}_USAGE_DIR", None)
             child_env["PYTHONUNBUFFERED"] = "1"
             child_env["SCORE_MODEL_WORKERS"] = str(args.score_workers)
             planned_jobs = [
@@ -1000,7 +1088,7 @@ def main() -> int:
                 incomplete = [
                     job
                     for job in planned_jobs
-                    if not job_is_complete(job[0], job[1], root, descriptions)
+                    if not job_is_complete(job[0], job[1], root, descriptions, args.generate_only)
                 ]
                 if not incomplete:
                     break
@@ -1022,15 +1110,24 @@ def main() -> int:
                         campaign_log,
                     )
 
+            if not args.score_only:
+                for model in selected_models:
+                    if MODEL_CONFIGS[model]["provider"] in COST_REPORTS:
+                        write_model_costs(root, manifest, model)
+
             write_summaries(root, manifest)
             incomplete = [
                 f"{model}/run-{run_number}"
                 for model, run_number in planned_jobs
-                if not job_is_complete(model, run_number, root, descriptions)
+                if not job_is_complete(model, run_number, root, descriptions, args.generate_only)
             ]
             if incomplete:
                 campaign_log.emit(f"Campaign ended with incomplete jobs: {incomplete}")
                 return 1
+
+            if args.generate_only:
+                campaign_log.emit("Selected generation jobs complete")
+                return 0
 
             all_campaign_complete = all(
                 job_is_complete(model, run_number, root, descriptions)
@@ -1039,7 +1136,7 @@ def main() -> int:
             )
             if all_campaign_complete:
                 atomic_write_text(
-                    root / "COMPLETE",
+                    state_dir / "COMPLETE",
                     f"Completed {len(campaign_models) * run_count} jobs at {timestamp()}\n",
                 )
                 campaign_log.emit(

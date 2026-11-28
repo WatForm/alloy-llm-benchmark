@@ -210,13 +210,15 @@ venv/bin/python scripts/final_run.py
 The default layout is:
 
 ```text
-finalRun/
-  manifest.json
-  progress.json
-  orchestrator.log
-  summary.txt
-  summary.csv
-  summary.json
+final-run/
+  .campaign/
+    .campaign.lock
+    manifest.json
+    progress.json
+    orchestrator.log
+    summary.txt
+    summary.csv
+    summary.json
   <model-alias>/
     summary.txt
     run-1/
@@ -239,7 +241,7 @@ the same command safely resumes completed work.
 Useful checks and recovery commands:
 
 ```bash
-# Show the complete 24-job plan without writing files or calling an API.
+# Show the complete campaign plan without writing files or calling an API.
 venv/bin/python scripts/final_run.py --dry-run
 
 # Verify API keys, Python dependencies, Java installations, and benchmark data.
@@ -261,6 +263,93 @@ different benchmark versions from being mixed accidentally.
 For an unattended run, start `scripts/final_run_supervisor.sh` through the
 operating system's service manager (for example, `launchctl` on macOS). The
 supervisor repeatedly resumes an incomplete campaign after process-level
-failures and exits only after `finalRun/COMPLETE` exists. For a long macOS run,
+failures and exits only after `final-run/.campaign/COMPLETE` exists. For a long macOS run,
 also keep an idle-sleep assertion active (for example with `caffeinate`) until
 the campaign completes.
+
+## 8) GPT-6 Luna generation, scoring, and cost
+
+Generate all three repetitions using the OpenAI key in `secret/openai_key`.
+The runner uses Java 17 for the existing syntax repair loop.
+
+```bash
+export JAVA_HOME_17="$(/usr/libexec/java_home -v 17)"
+venv/bin/python scripts/final_run.py --generate-only --models gpt-6-luna-low
+```
+
+Score the saved outputs later. Scoring uses Java 8 for CompoSAT and requires
+no API credentials.
+
+```bash
+export JAVA_HOME_17="$(/usr/libexec/java_home -v 17)"
+export JAVA_HOME_8="$(/usr/libexec/java_home -v 1.8)"
+venv/bin/python scripts/final_run.py --score-only
+```
+
+Each `final-run/gpt-6-luna-low/run-N/` contains the Alloy outputs and attempt files,
+the OpenAI request records in `openai_usage/`, and the scores after local
+scoring. Generation writes a line per run to the model-level `costs.txt`.
+Rebuild that file from the saved usage at any time after the runner exits.
+
+```bash
+venv/bin/python scripts/final_costs.py
+```
+
+Cost is calculated from each response's token counts at the published OpenAI
+Standard rates dated in the report. This includes cached reads, cache writes,
+and output tokens including reasoning. Each API attempt has its own record,
+including syntax repairs and retries. The report flags requests that lack
+usage or supported pricing and reports a subtotal when coverage is incomplete.
+The figures are benchmark costs at public rates. Organization billing records
+can be used to reconcile aggregate charges separately.
+
+All three commands default to `final-run`. The directory has one folder per
+model alias and a hidden `.campaign` folder for the manifest, progress,
+logs, and campaign summaries. Use the same `--root` on all three commands
+for a different campaign directory.
+
+To add a model or reasoning level to a campaign, define its own alias in
+`scripts/llm.py` and pass it to `--generate-only --models`. The new alias gets
+its own run directories under the same root.
+
+## 9) Claude and Luna generation at medium effort
+
+The Claude presets use adaptive thinking at `medium` with a 16,384-token
+output cap and the shared key in `secret/anthropic_key`. The Luna preset
+uses `medium` effort with the same OpenAI request settings as the other
+GPT medium presets and the key in `secret/openai_key`.
+
+```bash
+export JAVA_HOME_17="$(/usr/libexec/java_home -v 17)"
+venv/bin/python scripts/final_run.py --generate-only --models \
+  claude-fable-5-2-medium claude-opus-5-5-medium \
+  claude-sonnet-5-5-medium claude-haiku-5-5-medium \
+  gpt-6-luna-medium
+```
+
+Generation records request usage in `anthropic_usage/` or `openai_usage/`
+inside each run and writes `costs.txt` under each model alias. The figures
+use the provider's published Standard rates, including cached input and
+thinking.
+Rebuild them with `venv/bin/python scripts/final_costs.py`. Use the same local
+scoring command as in section 8 after generation finishes.
+
+## 10) Gemini 4 generation and cost
+
+These presets use Gemini 4 at `medium` thinking with a 16,384-token output
+limit. They share the Gemini API key in `secret/gemini_key`. Check that the
+project tied to the key has paid-tier billing and generation quota.
+
+```bash
+export JAVA_HOME_17="$(/usr/libexec/java_home -v 17)"
+venv/bin/python scripts/final_run.py --generate-only --models \
+  gemini-4-hydrogen-medium gemini-4-neon-medium \
+  gemini-4-carbon-medium gemini-4-argon-medium
+```
+
+Usage is saved in each run's `gemini_usage/` directory. Each model's
+`costs.txt` sums input, cached input, and output including thinking at
+published Standard paid-tier rates. Carbon and Argon use their published
+introductory rates through November 30, 2026, using the Pacific billing
+day for the price change. Rebuild the reports with
+`venv/bin/python scripts/final_costs.py`.

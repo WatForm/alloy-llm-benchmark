@@ -6,18 +6,52 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import os
 from pathlib import Path
 import random
 import re
 import sys
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import quote
 from urllib.request import Request, urlopen
+
+from usage_tracking import UsageLogError, record_start, save_request
 
 
 # Add benchmark model aliases here. The command line accepts only these aliases.
 MODEL_CONFIGS = {
+    "gpt-6-luna-low": {
+        "provider": "openai",
+        "api_model": "gpt-6-luna",
+        "reasoning_effort": "low",
+    },
+    "gpt-6.2-astra-medium": {
+        "provider": "openai",
+        "api_model": "gpt-6.2-astra",
+        "reasoning_effort": "medium",
+    },
+    "gpt-6.2-sol-medium": {
+        "provider": "openai",
+        "api_model": "gpt-6.2-sol",
+        "reasoning_effort": "medium",
+    },
+    "gpt-6.1-terra-medium": {
+        "provider": "openai",
+        "api_model": "gpt-6.1-terra",
+        "reasoning_effort": "medium",
+    },
+    "gpt-6-luna-medium": {
+        "provider": "openai",
+        "api_model": "gpt-6-luna",
+        "reasoning_effort": "medium",
+    },
+    "gpt-6-luna-max": {
+        "provider": "openai",
+        "api_model": "gpt-6-luna",
+        "reasoning_effort": "max",
+    },
+
     # OpenAI GPT-5.6 supports: none, low, medium, high, xhigh, max.
     "gpt-5-6-sol": {
         "provider": "openai",
@@ -35,8 +69,33 @@ MODEL_CONFIGS = {
         "reasoning_effort": "high",
     },
 
+    "gemini-4-hydrogen-medium": {
+        "provider": "gemini",
+        "api_model": "gemini-4-hydrogen",
+        "thinking_level": "medium",
+        "max_output_tokens": 16384,
+    },
+    "gemini-4-neon-medium": {
+        "provider": "gemini",
+        "api_model": "gemini-4-neon",
+        "thinking_level": "medium",
+        "max_output_tokens": 16384,
+    },
+    "gemini-4-carbon-medium": {
+        "provider": "gemini",
+        "api_model": "gemini-4-carbon",
+        "thinking_level": "medium",
+        "max_output_tokens": 16384,
+    },
+    "gemini-4-argon-medium": {
+        "provider": "gemini",
+        "api_model": "gemini-4-argon",
+        "thinking_level": "medium",
+        "max_output_tokens": 16384,
+    },
+
     # Gemini 3.1 Pro supports: low, medium, high.
-    # Gemini 3.8 Flash supports: minimal, low, medium, high.
+    # Gemini 3.8 Flash supports: low, medium, high.
     "gemini-pro": {
         "provider": "gemini",
         "api_model": "gemini-3.1-pro-preview",
@@ -48,6 +107,35 @@ MODEL_CONFIGS = {
         "api_model": "gemini-3.8-flash",
         "thinking_level": "high",
         "max_output_tokens": 16384,
+    },
+
+    "claude-fable-5-2-medium": {
+        "provider": "anthropic",
+        "api_model": "claude-fable-5-2",
+        "thinking_type": "adaptive",
+        "effort": "medium",
+        "max_tokens": 16384,
+    },
+    "claude-opus-5-5-medium": {
+        "provider": "anthropic",
+        "api_model": "claude-opus-5-5",
+        "thinking_type": "adaptive",
+        "effort": "medium",
+        "max_tokens": 16384,
+    },
+    "claude-sonnet-5-5-medium": {
+        "provider": "anthropic",
+        "api_model": "claude-sonnet-5-5",
+        "thinking_type": "adaptive",
+        "effort": "medium",
+        "max_tokens": 16384,
+    },
+    "claude-haiku-5-5-medium": {
+        "provider": "anthropic",
+        "api_model": "claude-haiku-5-5",
+        "thinking_type": "adaptive",
+        "effort": "medium",
+        "max_tokens": 16384,
     },
 
     # Claude Opus 5 and Sonnet 5 use adaptive thinking plus effort.
@@ -135,6 +223,8 @@ def call_with_retries(provider: str, call_func) -> str:
     for attempt in range(1, MAX_API_ATTEMPTS + 1):
         try:
             return call_func()
+        except UsageLogError:
+            raise
         except Exception as error:
             if provider == "huggingface" and re.search(
                 r"http (?:400|401|402|403|404|422):",
@@ -256,6 +346,7 @@ def call_openai(
     prompt: str,
     config: dict,
     key: str,
+    output_file: Path | None = None,
 ) -> str:
     try:
         OpenAI = importlib.import_module("openai").OpenAI
@@ -265,7 +356,11 @@ def call_openai(
             "Run: pip install -U openai"
         ) from error
 
-    client = OpenAI(api_key=key)
+    usage_dir = os.environ.get("ALLOY_OPENAI_USAGE_DIR")
+    track_usage = usage_dir is not None and output_file is not None
+    # Each tracked attempt is logged here. Let the outer retry loop handle retries.
+    client_options = {"max_retries": 0} if track_usage else {}
+    client = OpenAI(api_key=key, **client_options)
 
     request = {
         "model": config["api_model"],
@@ -277,7 +372,30 @@ def call_openai(
             "effort": config["reasoning_effort"],
         }
 
-    response = client.responses.create(**request)
+    if track_usage:
+        request["service_tier"] = "default"
+        usage_path, record = record_start(Path(usage_dir), config, output_file)
+        try:
+            response = client.responses.create(**request)
+        except Exception as error:
+            record.update(
+                status="request_error",
+                request_id=getattr(error, "request_id", None),
+                http_status=getattr(error, "status_code", None),
+            )
+            save_request(usage_path, record)
+            raise
+        record.update(
+            status=response.status,
+            request_id=getattr(response, "_request_id", None),
+            response_id=response.id,
+            model=response.model,
+            service_tier=response.service_tier,
+            usage=response.usage.model_dump(mode="json") if response.usage is not None else None,
+        )
+        save_request(usage_path, record)
+    else:
+        response = client.responses.create(**request)
 
     text = (response.output_text or "").strip()
     if not text:
@@ -292,6 +410,7 @@ def call_anthropic(
     prompt: str,
     config: dict,
     key: str,
+    output_file: Path | None = None,
 ) -> str:
     payload = {
         "model": config["api_model"],
@@ -348,14 +467,36 @@ def call_anthropic(
             "effort": config["effort"],
         }
 
-    response = post_json(
-        "https://api.anthropic.com/v1/messages",
-        {
-            "x-api-key": key,
-            "anthropic-version": "2023-06-01",
-        },
-        payload,
-    )
+    usage_dir = os.environ.get("ALLOY_ANTHROPIC_USAGE_DIR")
+    usage_path = None
+    if usage_dir and output_file is not None:
+        payload["service_tier"] = "standard_only"
+        usage_path, record = record_start(Path(usage_dir), config, output_file)
+    try:
+        response = post_json(
+            "https://api.anthropic.com/v1/messages",
+            {
+                "x-api-key": key,
+                "anthropic-version": "2023-06-01",
+            },
+            payload,
+        )
+    except Exception as error:
+        if usage_path is not None:
+            cause = error.__cause__
+            record.update(status="request_error", http_status=getattr(cause, "code", None))
+            save_request(usage_path, record)
+        raise
+
+    if usage_path is not None:
+        record.update(
+            status="response_received",
+            stop_reason=response.get("stop_reason"),
+            response_id=response.get("id"),
+            model=response.get("model"),
+            usage=response.get("usage"),
+        )
+        save_request(usage_path, record)
 
     # Discard thinking blocks and retain only the final visible text.
     text = "".join(
@@ -376,6 +517,7 @@ def call_gemini(
     prompt: str,
     config: dict,
     key: str,
+    output_file: Path | None = None,
 ) -> str:
     model_path = config["api_model"]
 
@@ -384,8 +526,7 @@ def call_gemini(
 
     url = (
         "https://generativelanguage.googleapis.com/v1beta/"
-        f"{quote(model_path, safe='/')}:generateContent?"
-        f"{urlencode({'key': key})}"
+        f"{quote(model_path, safe='/')}:generateContent"
     )
 
     generation_config = {
@@ -394,28 +535,38 @@ def call_gemini(
 
     if "thinking_level" in config:
         generation_config["thinkingConfig"] = {
-            "thinkingLevel": config["thinking_level"],
+            "thinkingLevel": config["thinking_level"].upper(),
         }
 
-    response = post_json(
-        url,
-        {},
-        {
-            "contents": [
-                {
-                    "role": "user",
-                    "parts": [
-                        {
-                            "text": prompt,
-                        }
-                    ],
-                }
-            ],
-            "generationConfig": generation_config,
-        },
-    )
+    payload = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": generation_config,
+    }
+    usage_dir = os.environ.get("ALLOY_GEMINI_USAGE_DIR")
+    usage_path = None
+    if usage_dir and output_file is not None:
+        usage_path, record = record_start(Path(usage_dir), config, output_file)
+    try:
+        response = post_json(url, {"x-goog-api-key": key}, payload)
+    except Exception as error:
+        if usage_path is not None:
+            cause = error.__cause__
+            record.update(status="request_error", http_status=getattr(cause, "code", None))
+            save_request(usage_path, record)
+        raise
 
     candidates = response.get("candidates", [])
+    if usage_path is not None:
+        usage = response.get("usageMetadata")
+        record.update(
+            status="response_received",
+            response_id=response.get("responseId"),
+            model=response.get("modelVersion"),
+            finish_reason=candidates[0].get("finishReason") if candidates else None,
+            service_tier=(usage or {}).get("serviceTier") or response.get("serviceTier"),
+            usage=usage,
+        )
+        save_request(usage_path, record)
     if not candidates:
         raise RuntimeError(
             f"Gemini response did not contain candidates: "
@@ -485,17 +636,18 @@ def call_model(
     prompt: str,
     config: dict,
     key: str,
+    output_file: Path | None = None,
 ) -> str:
     provider = config["provider"]
 
     if provider == "openai":
-        return call_openai(prompt, config, key)
+        return call_openai(prompt, config, key, output_file)
 
     if provider == "anthropic":
-        return call_anthropic(prompt, config, key)
+        return call_anthropic(prompt, config, key, output_file)
 
     if provider == "gemini":
-        return call_gemini(prompt, config, key)
+        return call_gemini(prompt, config, key, output_file)
 
     if provider == "huggingface":
         return call_huggingface(prompt, config, key)
@@ -554,6 +706,7 @@ def main() -> int:
                 prompt,
                 config,
                 key,
+                args.output_file,
             ),
         )
     except Exception as error:

@@ -8,7 +8,7 @@ set -u
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-CAMPAIGN_ROOT="$REPO_ROOT/finalRun"
+CAMPAIGN_ROOT="$REPO_ROOT/final-run"
 PYTHON_BIN="$REPO_ROOT/venv/bin/python"
 
 cd "$REPO_ROOT" || exit 1
@@ -22,12 +22,12 @@ if [[ -z "${JAVA_HOME_8:-}" ]]; then
 fi
 export JAVA_HOME_17 JAVA_HOME_8
 
-while [[ ! -f "$CAMPAIGN_ROOT/COMPLETE" ]]; do
+while [[ ! -f "$CAMPAIGN_ROOT/.campaign/COMPLETE" ]]; do
     printf '[%s] supervisor: resuming all incomplete jobs\n' "$(date -Iseconds)"
     "$PYTHON_BIN" "$SCRIPT_DIR/final_run.py"
     exit_code=$?
 
-    if [[ -f "$CAMPAIGN_ROOT/COMPLETE" ]]; then
+    if [[ -f "$CAMPAIGN_ROOT/.campaign/COMPLETE" ]]; then
         break
     fi
 
