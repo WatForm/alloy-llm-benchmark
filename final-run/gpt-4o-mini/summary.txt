@@ -1,0 +1,9 @@
+Model: gpt-4o-mini
+API model: gpt-4o-mini-2024-07-18
+
+Run 1: pending
+Run 2: pending
+Run 3: pending
+
+Completed runs: 0/3
+Average final score: pending

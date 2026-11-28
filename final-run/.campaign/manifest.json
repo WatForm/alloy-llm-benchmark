@@ -31,7 +31,258 @@
     "sets1",
     "singlyLinkedList"
   ],
-  "input_sha256": "622513fcb898d9698fcfac10dfe12bce656c5453ac4ac307582036808208faeb",
+  "input_sha256": "da1dd5b8ffbc225088f5934a8e63abe15df7f94789d12ab4f860813282617f20",
+  "model_config_history": {
+    "hf-deepseek-v4-1-flash-1017-high": [
+      {
+        "changed_at": "2026-11-28T18:54:04+08:00",
+        "previous_config": {
+          "api_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017:nebius",
+          "max_tokens": 16384,
+          "provider": "huggingface",
+          "reasoning_effort": "high"
+        },
+        "reason": "Raised the output cap after four tasks reached the original limit without final text.",
+        "saved_outputs_before_change": {
+          "run-1": [
+            "Avenant",
+            "FieldComplex-static",
+            "FileSystem-software_abstractions",
+            "Museum",
+            "Puzzle",
+            "ThreeOfAKind",
+            "all_isas",
+            "ctree"
+          ]
+        }
+      }
+    ],
+    "hf-glm-5-3": [
+      {
+        "changed_at": "2026-11-28T17:52:29+08:00",
+        "previous_config": {
+          "api_model": "zai-org/GLM-5.3:baseten",
+          "max_tokens": 16384,
+          "provider": "huggingface",
+          "reasoning_effort": "high"
+        },
+        "reason": "Raised the output cap after GLM exhausted the original budget before producing final text.",
+        "saved_outputs_before_change": {
+          "run-1": [
+            "Avenant"
+          ]
+        }
+      }
+    ],
+    "hf-qwen3-8-27b-medium": [
+      {
+        "changed_at": "2026-11-28T20:57:32+08:00",
+        "previous_config": {
+          "api_model": "Qwen/Qwen3.8-27B:deepinfra",
+          "max_tokens": 16384,
+          "provider": "huggingface",
+          "reasoning_effort": "medium"
+        },
+        "reason": "Raised the output cap for recovery of missing tasks that reached the original limit.",
+        "saved_outputs_before_change": {
+          "run-1": [
+            "Avenant",
+            "COFFEE",
+            "FieldComplex-static",
+            "FileSystem-software_abstractions",
+            "Museum",
+            "Puzzle",
+            "ThreeOfAKind",
+            "addr",
+            "addressBook2d",
+            "all_isas",
+            "alloy4fun_SPL_1_2_3_4",
+            "ctree",
+            "ex_Arity",
+            "ex_ColorState",
+            "ex_FileSystem",
+            "ex_Host",
+            "file_system",
+            "fruitbowl",
+            "grade",
+            "handshake",
+            "hc4",
+            "marksweepgc",
+            "modelling systems chap2 - alarm v0.1.0",
+            "niveaux_franchises",
+            "no_transitivity_redundancy",
+            "phones_c",
+            "sets1",
+            "singlyLinkedList"
+          ],
+          "run-2": [
+            "Avenant",
+            "COFFEE",
+            "FieldComplex-static",
+            "FileSystem-software_abstractions",
+            "Museum",
+            "Puzzle",
+            "ThreeOfAKind",
+            "addr",
+            "addressBook2d",
+            "all_isas",
+            "alloy4fun_SPL_1_2_3_4",
+            "ctree",
+            "ex_Arity",
+            "ex_ColorState",
+            "ex_FileSystem",
+            "ex_Host",
+            "file_system",
+            "fruitbowl",
+            "grade",
+            "handshake",
+            "hc4",
+            "marksweepgc",
+            "modelling systems chap2 - alarm v0.1.0",
+            "niveaux_franchises",
+            "no_transitivity_redundancy",
+            "phones_c",
+            "sets1",
+            "singlyLinkedList"
+          ],
+          "run-3": [
+            "Avenant",
+            "COFFEE",
+            "FieldComplex-static",
+            "FileSystem-software_abstractions",
+            "Museum",
+            "Puzzle",
+            "ThreeOfAKind",
+            "addr",
+            "addressBook2d",
+            "all_isas",
+            "alloy4fun_SPL_1_2_3_4",
+            "ctree",
+            "ex_Arity",
+            "ex_FileSystem",
+            "ex_Host",
+            "file_system",
+            "fruitbowl",
+            "fullTree",
+            "grade",
+            "handshake",
+            "hc4",
+            "marksweepgc",
+            "modelling systems chap2 - alarm v0.1.0",
+            "niveaux_franchises",
+            "no_transitivity_redundancy",
+            "phones_c",
+            "sets1",
+            "singlyLinkedList"
+          ]
+        }
+      }
+    ],
+    "hf-qwen3-8-max-medium": [
+      {
+        "changed_at": "2026-11-28T20:57:32+08:00",
+        "previous_config": {
+          "api_model": "Qwen/Qwen3.8-2.4T-A95B:fireworks",
+          "max_tokens": 16384,
+          "provider": "huggingface",
+          "reasoning_effort": "medium"
+        },
+        "reason": "Raised the output cap for recovery of missing tasks that reached the original limit.",
+        "saved_outputs_before_change": {
+          "run-1": [
+            "Avenant",
+            "FieldComplex-static",
+            "FileSystem-software_abstractions",
+            "Museum",
+            "Puzzle",
+            "ThreeOfAKind",
+            "addr",
+            "addressBook2d",
+            "all_isas",
+            "alloy4fun_SPL_1_2_3_4",
+            "ctree",
+            "ex_Arity",
+            "ex_ColorState",
+            "ex_FileSystem",
+            "ex_Host",
+            "file_system",
+            "fruitbowl",
+            "fullTree",
+            "grade",
+            "handshake",
+            "hc4",
+            "marksweepgc",
+            "modelling systems chap2 - alarm v0.1.0",
+            "niveaux_franchises",
+            "no_transitivity_redundancy",
+            "phones_c",
+            "sets1",
+            "singlyLinkedList"
+          ],
+          "run-2": [
+            "Avenant",
+            "FieldComplex-static",
+            "FileSystem-software_abstractions",
+            "Museum",
+            "Puzzle",
+            "ThreeOfAKind",
+            "addr",
+            "addressBook2d",
+            "all_isas",
+            "alloy4fun_SPL_1_2_3_4",
+            "ctree",
+            "ex_Arity",
+            "ex_ColorState",
+            "ex_FileSystem",
+            "ex_Host",
+            "file_system",
+            "fruitbowl",
+            "fullTree",
+            "grade",
+            "handshake",
+            "hc4",
+            "marksweepgc",
+            "modelling systems chap2 - alarm v0.1.0",
+            "niveaux_franchises",
+            "no_transitivity_redundancy",
+            "phones_c",
+            "sets1",
+            "singlyLinkedList"
+          ],
+          "run-3": [
+            "Avenant",
+            "FieldComplex-static",
+            "FileSystem-software_abstractions",
+            "Museum",
+            "Puzzle",
+            "ThreeOfAKind",
+            "addr",
+            "addressBook2d",
+            "all_isas",
+            "alloy4fun_SPL_1_2_3_4",
+            "ctree",
+            "ex_Arity",
+            "ex_ColorState",
+            "ex_FileSystem",
+            "ex_Host",
+            "file_system",
+            "fruitbowl",
+            "fullTree",
+            "grade",
+            "handshake",
+            "hc4",
+            "marksweepgc",
+            "modelling systems chap2 - alarm v0.1.0",
+            "niveaux_franchises",
+            "no_transitivity_redundancy",
+            "phones_c",
+            "sets1",
+            "singlyLinkedList"
+          ]
+        }
+      }
+    ]
+  },
   "model_configs": {
     "claude-fable-5-2-medium": {
       "api_model": "claude-fable-5-2",
@@ -61,6 +312,12 @@
       "provider": "anthropic",
       "thinking_type": "adaptive"
     },
+    "gemini-3.1-flash-lite-medium": {
+      "api_model": "gemini-3.1-flash-lite",
+      "max_output_tokens": 16384,
+      "provider": "gemini",
+      "thinking_level": "medium"
+    },
     "gemini-4-argon-medium": {
       "api_model": "gemini-4-argon",
       "max_output_tokens": 16384,
@@ -84,6 +341,10 @@
       "max_output_tokens": 16384,
       "provider": "gemini",
       "thinking_level": "medium"
+    },
+    "gpt-4o-mini": {
+      "api_model": "gpt-4o-mini-2024-07-18",
+      "provider": "openai"
     },
     "gpt-6-luna-low": {
       "api_model": "gpt-6-luna",
@@ -114,6 +375,50 @@
       "api_model": "gpt-6.2-sol",
       "provider": "openai",
       "reasoning_effort": "medium"
+    },
+    "hf-deepseek-v4-1-flash-1017-high": {
+      "api_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017:nebius",
+      "max_tokens": 65536,
+      "provider": "huggingface",
+      "reasoning_effort": "high"
+    },
+    "hf-gemma-3-4b-it": {
+      "api_model": "google/gemma-3-4b-it:deepinfra",
+      "max_tokens": 16384,
+      "provider": "huggingface"
+    },
+    "hf-glm-5-3": {
+      "api_model": "zai-org/GLM-5.3:baseten",
+      "max_tokens": 65536,
+      "provider": "huggingface",
+      "reasoning_effort": "high",
+      "request_timeout_seconds": 1200
+    },
+    "hf-gpt-oss-20b-medium": {
+      "api_model": "openai/gpt-oss-20b:deepinfra",
+      "max_tokens": 16384,
+      "provider": "huggingface",
+      "reasoning_effort": "medium"
+    },
+    "hf-kimi-k3-1-pro-medium": {
+      "api_model": "moonshotai/Kimi-K3.1-Pro:deepinfra",
+      "max_tokens": 16384,
+      "provider": "huggingface",
+      "reasoning_effort": "medium"
+    },
+    "hf-qwen3-8-27b-medium": {
+      "api_model": "Qwen/Qwen3.8-27B:deepinfra",
+      "max_tokens": 65536,
+      "provider": "huggingface",
+      "reasoning_effort": "medium",
+      "request_timeout_seconds": 1200
+    },
+    "hf-qwen3-8-max-medium": {
+      "api_model": "Qwen/Qwen3.8-2.4T-A95B:fireworks",
+      "max_tokens": 65536,
+      "provider": "huggingface",
+      "reasoning_effort": "medium",
+      "request_timeout_seconds": 1200
     }
   },
   "model_configs_hashed_separately": true,
@@ -131,7 +436,16 @@
     "gemini-4-hydrogen-medium",
     "gemini-4-neon-medium",
     "gemini-4-carbon-medium",
-    "gemini-4-argon-medium"
+    "gemini-4-argon-medium",
+    "hf-glm-5-3",
+    "hf-kimi-k3-1-pro-medium",
+    "hf-deepseek-v4-1-flash-1017-high",
+    "hf-qwen3-8-max-medium",
+    "gpt-4o-mini",
+    "gemini-3.1-flash-lite-medium",
+    "hf-gemma-3-4b-it",
+    "hf-gpt-oss-20b-medium",
+    "hf-qwen3-8-27b-medium"
   ],
   "python": "/Users/nsmartinx/Projects/alloy-benchmark/alloy-llm-benchmark/venv/bin/python",
   "runs_per_model": 3,

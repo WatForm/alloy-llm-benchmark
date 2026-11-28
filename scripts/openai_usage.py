@@ -11,6 +11,7 @@ PRICING_DATE = "2026-11-27"
 # Published Standard USD per million tokens, in order: input, cached input, output.
 # See https://developers.openai.com/api/docs/pricing and the individual model pages.
 STANDARD_RATES = {
+    "gpt-4o-mini-2024-07-18": ("0.15", "0.075", "0.60"),
     "gpt-6.2-astra": ("8.00", "0.40", "40.00"),
     "gpt-6.2-sol": ("2.00", "0.10", "10.00"),
     "gpt-6.1-terra": ("1.00", "0.05", "5.00"),

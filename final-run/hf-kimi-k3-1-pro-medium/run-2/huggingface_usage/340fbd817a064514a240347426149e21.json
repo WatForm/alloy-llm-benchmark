@@ -1,0 +1,1 @@
+{"started_at": "2026-11-28T12:16:45.796046+00:00", "requested_model": "moonshotai/Kimi-K3.1-Pro:deepinfra", "reasoning_effort": "medium", "output_file": "hc4.attempt1.als", "status": "request_error", "max_tokens": 16384, "http_status": 429}

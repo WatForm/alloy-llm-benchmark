@@ -21,6 +21,10 @@ from usage_tracking import UsageLogError, record_start, save_request
 
 # Add benchmark model aliases here. The command line accepts only these aliases.
 MODEL_CONFIGS = {
+    "gpt-4o-mini": {
+        "provider": "openai",
+        "api_model": "gpt-4o-mini-2024-07-18",
+    },
     "gpt-6-luna-low": {
         "provider": "openai",
         "api_model": "gpt-6-luna",
@@ -69,6 +73,12 @@ MODEL_CONFIGS = {
         "reasoning_effort": "high",
     },
 
+    "gemini-3.1-flash-lite-medium": {
+        "provider": "gemini",
+        "api_model": "gemini-3.1-flash-lite",
+        "thinking_level": "medium",
+        "max_output_tokens": 16384,
+    },
     "gemini-4-hydrogen-medium": {
         "provider": "gemini",
         "api_model": "gemini-4-hydrogen",
@@ -175,6 +185,44 @@ MODEL_CONFIGS = {
         "provider": "huggingface",
         "api_model": "zai-org/GLM-5.3:baseten",
         "reasoning_effort": "high",
+        "max_tokens": 65536,
+        "request_timeout_seconds": 1200,
+    },
+    "hf-kimi-k3-1-pro-medium": {
+        "provider": "huggingface",
+        "api_model": "moonshotai/Kimi-K3.1-Pro:deepinfra",
+        "reasoning_effort": "medium",
+        "max_tokens": 16384,
+    },
+    "hf-deepseek-v4-1-flash-1017-high": {
+        "provider": "huggingface",
+        "api_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017:nebius",
+        "reasoning_effort": "high",
+        "max_tokens": 65536,
+    },
+    "hf-qwen3-8-max-medium": {
+        "provider": "huggingface",
+        "api_model": "Qwen/Qwen3.8-2.4T-A95B:fireworks",
+        "reasoning_effort": "medium",
+        "max_tokens": 65536,
+        "request_timeout_seconds": 1200,
+    },
+    "hf-qwen3-8-27b-medium": {
+        "provider": "huggingface",
+        "api_model": "Qwen/Qwen3.8-27B:deepinfra",
+        "reasoning_effort": "medium",
+        "max_tokens": 65536,
+        "request_timeout_seconds": 1200,
+    },
+    "hf-gpt-oss-20b-medium": {
+        "provider": "huggingface",
+        "api_model": "openai/gpt-oss-20b:deepinfra",
+        "reasoning_effort": "medium",
+        "max_tokens": 16384,
+    },
+    "hf-gemma-3-4b-it": {
+        "provider": "huggingface",
+        "api_model": "google/gemma-3-4b-it:deepinfra",
         "max_tokens": 16384,
     },
 }
@@ -190,6 +238,16 @@ MAX_API_ATTEMPTS = 8
 RETRY_BASE_DELAY_SECONDS = 1.0
 RETRY_MAX_DELAY_SECONDS = 20.0
 API_TIMEOUT_SECONDS = 600.0
+OUTPUT_LIMIT_EXIT_CODE = 3
+BILLING_LIMIT_EXIT_CODE = 4
+
+
+class OutputLimitError(RuntimeError):
+    """The model exhausted its output budget without a final answer."""
+
+
+class BillingLimitError(RuntimeError):
+    """The provider reported exhausted credits or a billing limit."""
 
 
 def extract_retry_seconds(error: Exception) -> float | None:
@@ -223,11 +281,16 @@ def call_with_retries(provider: str, call_func) -> str:
     for attempt in range(1, MAX_API_ATTEMPTS + 1):
         try:
             return call_func()
-        except UsageLogError:
+        except (OutputLimitError, UsageLogError):
             raise
         except Exception as error:
+            status = getattr(error, "status_code", None) or getattr(error.__cause__, "code", None)
+            code = getattr(error, "code", None)
+            if status == 402 or code in ("insufficient_quota", "billing_hard_limit_reached"):
+                reason = code or f"HTTP {status}"
+                raise BillingLimitError(f"{provider} reported a billing limit ({reason})") from error
             if provider == "huggingface" and re.search(
-                r"http (?:400|401|402|403|404|422):",
+                r"http (?:400|401|403|404|422):",
                 str(error),
                 re.IGNORECASE,
             ):
@@ -311,6 +374,8 @@ def post_json(
     url: str,
     headers: dict[str, str],
     payload: dict,
+    *,
+    timeout: float = API_TIMEOUT_SECONDS,
 ) -> dict:
     request = Request(
         url,
@@ -325,7 +390,7 @@ def post_json(
     try:
         with urlopen(
             request,
-            timeout=API_TIMEOUT_SECONDS,
+            timeout=timeout,
         ) as response:
             response_body = response.read().decode("utf-8")
     except HTTPError as error:
@@ -594,6 +659,7 @@ def call_huggingface(
     prompt: str,
     config: dict,
     key: str,
+    output_file: Path | None = None,
 ) -> str:
     payload = {
         "model": config["api_model"],
@@ -609,25 +675,50 @@ def call_huggingface(
     if "reasoning_effort" in config:
         payload["reasoning_effort"] = config["reasoning_effort"]
 
-    response = post_json(
-        "https://router.huggingface.co/v1/chat/completions",
-        {
-            "Authorization": f"Bearer {key}",
-        },
-        payload,
-    )
+    usage_dir = os.environ.get("ALLOY_HUGGINGFACE_USAGE_DIR")
+    usage_path = None
+    if usage_dir and output_file is not None:
+        usage_path, record = record_start(Path(usage_dir), config, output_file)
+    try:
+        response = post_json(
+            "https://router.huggingface.co/v1/chat/completions",
+            {"Authorization": f"Bearer {key}"},
+            payload,
+            timeout=config.get("request_timeout_seconds", API_TIMEOUT_SECONDS),
+        )
+    except Exception as error:
+        if usage_path is not None:
+            cause = error.__cause__
+            record.update(status="request_error", http_status=getattr(cause, "code", None))
+            save_request(usage_path, record)
+        raise
 
-    choices = response.get("choices", [])
+    choices = response.get("choices") or []
+    finish_reason = choices[0].get("finish_reason") if choices else None
+    if usage_path is not None:
+        record.update(
+            status="response_received",
+            response_id=response.get("id"),
+            model=response.get("model"),
+            provider=response.get("provider"),
+            finish_reason=finish_reason,
+            usage=response.get("usage"),
+        )
+        save_request(usage_path, record)
     if not choices:
         raise RuntimeError(
             f"Hugging Face response did not contain choices: {response}"
         )
 
     text = choices[0].get("message", {}).get("content", "")
+    if isinstance(text, str) and text.lstrip().startswith("<think>"):
+        text = text.partition("</think>")[2]
     if not isinstance(text, str) or not text.strip():
-        raise RuntimeError(
-            f"Hugging Face response did not contain text: {response}"
-        )
+        if finish_reason == "length":
+            raise OutputLimitError(
+                f"Hugging Face reached the {payload['max_tokens']:,}-token output limit without final text"
+            )
+        raise RuntimeError("Hugging Face response did not contain final text")
 
     return text.strip()
 
@@ -650,7 +741,7 @@ def call_model(
         return call_gemini(prompt, config, key, output_file)
 
     if provider == "huggingface":
-        return call_huggingface(prompt, config, key)
+        return call_huggingface(prompt, config, key, output_file)
 
     raise ValueError(
         f"unsupported provider in model configuration: "
@@ -713,7 +804,9 @@ def main() -> int:
         print(
             f"Error calling {args.model}: {error}"
         )
-        return 1
+        if isinstance(error, BillingLimitError):
+            return BILLING_LIMIT_EXIT_CODE
+        return OUTPUT_LIMIT_EXIT_CODE if isinstance(error, OutputLimitError) else 1
 
     try:
         args.output_file.write_text(

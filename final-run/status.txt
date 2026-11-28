@@ -1,0 +1,16 @@
+Alloy generation progress
+Updated 2026-11-28 21:26:08 HKT
+State: Complete
+Saved: 783/783 outputs (100.0%), 0 remaining
+Complete repetitions: 27/27
+
+Model                             Run 1  Run 2  Run 3
+gpt-4o-mini                       29/29  29/29  29/29
+gemini-3.1-flash-lite-medium      29/29  29/29  29/29
+hf-gemma-3-4b-it                  29/29  29/29  29/29
+hf-gpt-oss-20b-medium             29/29  29/29  29/29
+hf-deepseek-v4-1-flash-1017-high  29/29  29/29  29/29
+hf-qwen3-8-27b-medium             29/29  29/29  29/29
+hf-glm-5-3                        29/29  29/29  29/29
+hf-qwen3-8-max-medium             29/29  29/29  29/29
+hf-kimi-k3-1-pro-medium           29/29  29/29  29/29

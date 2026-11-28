@@ -31,7 +31,8 @@ from typing import TextIO
 from anthropic_usage import cost_report as anthropic_cost_report
 from final_score import final_score, parse_scores
 from gemini_usage import cost_report as gemini_cost_report
-from llm import MODEL_CONFIGS, PROVIDER_KEY_FILES
+from huggingface_usage import cost_report as huggingface_cost_report
+from llm import BILLING_LIMIT_EXIT_CODE, MODEL_CONFIGS, OUTPUT_LIMIT_EXIT_CODE, PROVIDER_KEY_FILES
 from openai_usage import cost_report as openai_cost_report
 from syntax_utils import require_java_for_version
 
@@ -48,6 +49,7 @@ COST_REPORTS = {
     "openai": openai_cost_report,
     "anthropic": anthropic_cost_report,
     "gemini": gemini_cost_report,
+    "huggingface": huggingface_cost_report,
 }
 OVERALL_RE = re.compile(r"^OVERALL TOTAL: (\d+)/(\d+)$", re.MULTILINE)
 FINAL_SCORE_RE = re.compile(r"^\d+(?:\.\d+)?$")
@@ -90,6 +92,14 @@ class PhaseFailure(RuntimeError):
     pass
 
 
+class OutputLimitPhaseFailure(PhaseFailure):
+    """A generation job needs a different output limit or effort."""
+
+
+class BillingLimitPhaseFailure(PhaseFailure):
+    """The provider reported a billing limit during generation."""
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -126,6 +136,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=DEFAULT_SCORE_WORKERS,
         help=f"SCORE_MODEL_WORKERS value (default: {DEFAULT_SCORE_WORKERS}).",
+    )
+    parser.add_argument(
+        "--huggingface-workers",
+        type=int,
+        default=1,
+        help="Concurrent Hugging Face requests per generation run (default: 1).",
     )
     parser.add_argument(
         "--phase-attempts",
@@ -537,6 +553,8 @@ def generate_missing_outputs(
                 "--model",
                 model,
             ]
+            if MODEL_CONFIGS[model]["provider"] == "huggingface":
+                command.extend(["--workers", str(args.huggingface_workers)])
             return_code, elapsed = run_streamed_command(
                 command,
                 repo_root,
@@ -555,6 +573,15 @@ def generate_missing_outputs(
             f"[{model}/run-{run_number}/generation] exit={return_code}; "
             f"still missing {[path.name for path in missing_after]}"
         )
+        if return_code == BILLING_LIMIT_EXIT_CODE:
+            raise BillingLimitPhaseFailure(
+                "The provider reported a billing limit. See generation.log for details."
+            )
+        if return_code == OUTPUT_LIMIT_EXIT_CODE:
+            raise OutputLimitPhaseFailure(
+                "Generation reached the output limit without final text. "
+                "See generation.log for the affected descriptions."
+            )
         if attempt < args.phase_attempts:
             delay = args.retry_delay_seconds * attempt
             campaign_log.emit(
@@ -906,6 +933,8 @@ def execute_job(
         )
         campaign_log.emit(f"[{job_key}] FAILED: {error}")
         write_summaries(root, manifest)
+        if isinstance(error, (BillingLimitPhaseFailure, OutputLimitPhaseFailure)):
+            raise
         return False
 
 
@@ -946,6 +975,8 @@ def main() -> int:
         raise SystemExit("--phase-attempts and --campaign-passes must be at least 1")
     if args.score_workers < 1:
         raise SystemExit("--score-workers must be at least 1")
+    if args.huggingface_workers < 1:
+        raise SystemExit("--huggingface-workers must be at least 1")
     if args.heartbeat_seconds <= 0 or args.retry_delay_seconds < 0:
         raise SystemExit("Heartbeat must be positive and retry delay cannot be negative")
 
@@ -1084,11 +1115,13 @@ def main() -> int:
                 for model in selected_models
             ]
 
+            jobs_to_skip: set[tuple[str, int]] = set()
             for campaign_pass in range(1, args.campaign_passes + 1):
                 incomplete = [
                     job
                     for job in planned_jobs
-                    if not job_is_complete(job[0], job[1], root, descriptions, args.generate_only)
+                    if job not in jobs_to_skip
+                    and not job_is_complete(job[0], job[1], root, descriptions, args.generate_only)
                 ]
                 if not incomplete:
                     break
@@ -1097,18 +1130,32 @@ def main() -> int:
                     f"{len(incomplete)} incomplete job(s)"
                 )
                 for model, run_number in incomplete:
-                    execute_job(
-                        model,
-                        run_number,
-                        root,
-                        descriptions,
-                        manifest,
-                        child_python,
-                        repo_root,
-                        child_env,
-                        args,
-                        campaign_log,
-                    )
+                    if (model, run_number) in jobs_to_skip:
+                        continue
+                    try:
+                        execute_job(
+                            model,
+                            run_number,
+                            root,
+                            descriptions,
+                            manifest,
+                            child_python,
+                            repo_root,
+                            child_env,
+                            args,
+                            campaign_log,
+                        )
+                    except OutputLimitPhaseFailure:
+                        jobs_to_skip.add((model, run_number))
+                    except BillingLimitPhaseFailure:
+                        provider = MODEL_CONFIGS[model]["provider"]
+                        jobs_to_skip.update(
+                            job for job in planned_jobs
+                            if MODEL_CONFIGS[job[0]]["provider"] == provider
+                        )
+                        campaign_log.emit(
+                            f"Billing limit for {provider}. Skipping its remaining jobs this invocation."
+                        )
 
             if not args.score_only:
                 for model in selected_models:

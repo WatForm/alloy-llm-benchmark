@@ -1,0 +1,1 @@
+{"started_at": "2026-11-28T11:42:31.825517+00:00", "requested_model": "moonshotai/Kimi-K3.1-Pro:deepinfra", "reasoning_effort": "medium", "output_file": "alloy4fun_SPL_1_2_3_4.attempt1.als", "status": "request_error", "max_tokens": 16384, "http_status": 429}

@@ -1,0 +1,9 @@
+Model: hf-gpt-oss-20b-medium
+API model: openai/gpt-oss-20b:deepinfra
+
+Run 1: pending
+Run 2: pending
+Run 3: pending
+
+Completed runs: 0/3
+Average final score: pending

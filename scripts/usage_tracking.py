@@ -30,6 +30,8 @@ def record_start(usage_dir: Path, config: dict, output_file: Path) -> tuple[Path
         "output_file": output_file.name,
         "status": "started",
     }
+    if "max_tokens" in config:
+        record["max_tokens"] = config["max_tokens"]
     usage_dir.mkdir(parents=True, exist_ok=True)
     path = usage_dir / f"{uuid4().hex}.json"
     save_request(path, record)
@@ -43,6 +45,8 @@ def cost_report(
     usage_dir: str,
     pricing_label: str,
     price_record: Callable[[dict], Decimal | None],
+    *,
+    reported_price_record: Callable[[dict], Decimal | None] | None = None,
 ) -> str:
     lines = [
         pricing_label,
@@ -57,9 +61,16 @@ def cost_report(
         total = Decimal(0)
         priced = 0
         unpriced = 0
+        reported_requests = 0
+        reported_total = Decimal(0)
         for path in sorted((run_dir / usage_dir).glob("*.json")):
             record = json.loads(path.read_text(encoding="utf-8"))
-            amount = price_record(record)
+            amount = reported_price_record(record) if reported_price_record is not None else None
+            if amount is not None:
+                reported_requests += 1
+                reported_total += amount
+            else:
+                amount = price_record(record)
             if amount is None:
                 unpriced += 1
                 continue
@@ -68,6 +79,12 @@ def cost_report(
             metered_tasks.add(Path(record["output_file"]).stem.rsplit(".attempt", 1)[0])
 
         details = [f"priced requests = {priced}"]
+        if reported_price_record is not None and priced:
+            details.append(f"API-reported = ${reported_total.normalize():f} across {reported_requests} requests")
+            estimated_requests = priced - reported_requests
+            if estimated_requests:
+                estimated_total = total - reported_total
+                details.append(f"estimated = ${estimated_total.normalize():f} across {estimated_requests} requests")
         if unpriced:
             details.append(f"unpriced requests = {unpriced}")
         missing_usage = saved_tasks - metered_tasks

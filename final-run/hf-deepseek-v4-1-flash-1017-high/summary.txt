@@ -1,0 +1,9 @@
+Model: hf-deepseek-v4-1-flash-1017-high
+API model: deepseek-ai/DeepSeek-V4.1-Flash-1017:nebius
+
+Run 1: pending
+Run 2: pending
+Run 3: pending
+
+Completed runs: 0/3
+Average final score: pending

@@ -13,3 +13,12 @@ gemini-4-hydrogen-medium,99.1,98.7,99.2,99.0
 gemini-4-neon-medium,99.7,99.7,100.0,99.8
 gemini-4-carbon-medium,99.8,96.7,99.7,98.7
 gemini-4-argon-medium,90.2,85.8,82.5,86.2
+hf-glm-5-3,,,,
+hf-kimi-k3-1-pro-medium,,,,
+hf-deepseek-v4-1-flash-1017-high,,,,
+hf-qwen3-8-max-medium,,,,
+gpt-4o-mini,,,,
+gemini-3.1-flash-lite-medium,,,,
+hf-gemma-3-4b-it,,,,
+hf-gpt-oss-20b-medium,,,,
+hf-qwen3-8-27b-medium,,,,

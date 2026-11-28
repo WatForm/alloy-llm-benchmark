@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from llm import MODEL_CONFIGS
+from llm import BILLING_LIMIT_EXIT_CODE, MODEL_CONFIGS, OUTPUT_LIMIT_EXIT_CODE, BillingLimitError, OutputLimitError
 from syntax_utils import check_syntax, require_java_for_version
 
 
@@ -41,7 +41,11 @@ def parse_args() -> argparse.Namespace:
 		choices=sorted(MODEL_CONFIGS),
 		help="Configured benchmark model alias from scripts/llm.py.",
 	)
-	return parser.parse_args()
+	parser.add_argument("--workers", type=int, help="Maximum concurrent generation requests.")
+	args = parser.parse_args()
+	if args.workers is not None and args.workers < 1:
+		parser.error("--workers must be at least 1")
+	return args
 
 
 def run_command(cmd: list[str], cwd: Path) -> None:
@@ -54,6 +58,10 @@ def run_command(cmd: list[str], cwd: Path) -> None:
 			error_parts.append(f"stdout:\n{result.stdout.strip()}")
 		if result.stderr:
 			error_parts.append(f"stderr:\n{result.stderr.strip()}")
+		if result.returncode == BILLING_LIMIT_EXIT_CODE:
+			raise BillingLimitError("\n".join(error_parts))
+		if result.returncode == OUTPUT_LIMIT_EXIT_CODE:
+			raise OutputLimitError("\n".join(error_parts))
 		raise RuntimeError("\n".join(error_parts))
 
 
@@ -213,13 +221,9 @@ def main() -> int:
 	total = len(description_files)
 	print(f"Found {total} description files")
 	model_config = MODEL_CONFIGS[args.model]
-	provider_worker_limit = (
-		1
-		if args.model == "gemini-flash"
-		or model_config["provider"] == "huggingface"
-		else MAX_PARALLEL_REQUESTS
-	)
-	workers = min(provider_worker_limit, total)
+	is_huggingface = model_config["provider"] == "huggingface"
+	default_workers = 1 if args.model == "gemini-flash" or is_huggingface else MAX_PARALLEL_REQUESTS
+	workers = min(args.workers or default_workers, total)
 	print(
 		f"Running with up to {workers} parallel request(s), "
 		f"and up to {MAX_GENERATION_ATTEMPTS} generation attempt(s) per file"
@@ -230,9 +234,10 @@ def main() -> int:
 	)
 
 	failures: list[str] = []
-	if model_config["provider"] == "huggingface":
-		# Keep metered Hugging Face runs strictly sequential and stop at the
-		# first provider failure (especially a depleted-credit response).
+	hit_output_limit = False
+	if is_huggingface and workers == 1:
+		# A capped response affects one description,
+		# while an exhausted balance or another provider failure stops the run.
 		for idx, desc_file in enumerate(description_files, start=1):
 			try:
 				finished_name, final_attempt, syntax_ok = process_description(
@@ -254,7 +259,11 @@ def main() -> int:
 				error_msg = f"Failed for {desc_file.name}: {exc}"
 				failures.append(error_msg)
 				print(error_msg)
-				break
+				if isinstance(exc, BillingLimitError):
+					return BILLING_LIMIT_EXIT_CODE
+				if not isinstance(exc, OutputLimitError):
+					break
+				hit_output_limit = True
 	else:
 		with ThreadPoolExecutor(max_workers=workers) as executor:
 			future_to_name = {
@@ -276,21 +285,33 @@ def main() -> int:
 		}
 
 			for future in as_completed(future_to_name):
+				if future.cancelled():
+					continue
 				file_name = future_to_name[future]
 				try:
 					finished_name, final_attempt, syntax_ok = future.result()
 					status = "syntax-valid" if syntax_ok else "syntax-invalid"
 					print(f"Completed: {finished_name}.als (final attempt {final_attempt}, {status})")
+				except BillingLimitError as exc:
+					print(f"Failed for {file_name}: {exc}")
+					for pending in future_to_name:
+						pending.cancel()
+					return BILLING_LIMIT_EXIT_CODE
 				except Exception as exc:
 					error_msg = f"Failed for {file_name}: {exc}"
 					failures.append(error_msg)
 					print(error_msg)
+					if isinstance(exc, OutputLimitError):
+						hit_output_limit = True
+					elif is_huggingface:
+						for pending in future_to_name:
+							pending.cancel()
 
 	if failures:
 		print("\nOne or more files failed:")
 		for msg in failures:
 			print(f"- {msg}")
-		return 1
+		return OUTPUT_LIMIT_EXIT_CODE if hit_output_limit else 1
 
 	print(f"Done. Wrote {total} outputs to {outputs_dir}")
 	return 0

@@ -13,6 +13,7 @@ PRICING_DATE = "2026-11-28"
 # Published Standard paid-tier USD per million tokens: input, cached input, output.
 # See https://aistudio.google.com/docs/pricing.
 STANDARD_RATES = {
+    "gemini-3.1-flash-lite": ("0.25", "0.025", "1.50"),
     "gemini-4-hydrogen": ("1.50", "0.075", "7.50"),
     "gemini-4-neon": ("3.00", "0.15", "15.00"),
     "gemini-4-carbon": ("4.00", "0.20", "20.00"),

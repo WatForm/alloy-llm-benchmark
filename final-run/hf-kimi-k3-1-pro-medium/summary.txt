@@ -1,0 +1,9 @@
+Model: hf-kimi-k3-1-pro-medium
+API model: moonshotai/Kimi-K3.1-Pro:deepinfra
+
+Run 1: pending
+Run 2: pending
+Run 3: pending
+
+Completed runs: 0/3
+Average final score: pending

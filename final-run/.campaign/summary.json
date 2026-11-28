@@ -72,6 +72,24 @@
         }
       ]
     },
+    "gemini-3.1-flash-lite-medium": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
+    },
     "gemini-4-argon-medium": {
       "average_score": 86.2,
       "completed_runs": 3,
@@ -201,6 +219,24 @@
           "score": 100.0,
           "scores_file": "gemini-4-neon-medium/run-3/scores.txt",
           "status": "complete"
+        }
+      ]
+    },
+    "gpt-4o-mini": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
         }
       ]
     },
@@ -401,8 +437,134 @@
           "status": "complete"
         }
       ]
+    },
+    "hf-deepseek-v4-1-flash-1017-high": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "hf-gemma-3-4b-it": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "hf-glm-5-3": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "hf-gpt-oss-20b-medium": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "hf-kimi-k3-1-pro-medium": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "hf-qwen3-8-27b-medium": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "hf-qwen3-8-max-medium": {
+      "average_score": null,
+      "completed_runs": 0,
+      "runs": [
+        {
+          "run": 1,
+          "status": "pending"
+        },
+        {
+          "run": 2,
+          "status": "pending"
+        },
+        {
+          "run": 3,
+          "status": "pending"
+        }
+      ]
     }
   },
   "runs_per_model": 3,
-  "updated_at": "2026-11-28T17:20:21+08:00"
+  "updated_at": "2026-11-28T21:24:15+08:00"
 }

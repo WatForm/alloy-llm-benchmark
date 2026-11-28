@@ -1,0 +1,9 @@
+Model: hf-glm-5-3
+API model: zai-org/GLM-5.3:baseten
+
+Run 1: pending
+Run 2: pending
+Run 3: pending
+
+Completed runs: 0/3
+Average final score: pending
