@@ -1,9 +1,9 @@
 Model: gpt-4o-mini
 API model: gpt-4o-mini-2024-07-18
 
-Run 1: pending
-Run 2: pending
-Run 3: pending
+Run 1: 22.6/100 (raw overall 476/2320)
+Run 2: 13.9/100 (raw overall 322/2279)
+Run 3: 23.8/100 (raw overall 481/2298)
 
-Completed runs: 0/3
-Average final score: pending
+Completed runs: 3/3
+Average final score: 20.1/100

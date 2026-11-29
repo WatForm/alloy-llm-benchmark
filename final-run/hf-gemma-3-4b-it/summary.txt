@@ -1,9 +1,9 @@
 Model: hf-gemma-3-4b-it
 API model: google/gemma-3-4b-it:deepinfra
 
-Run 1: pending
-Run 2: pending
-Run 3: pending
+Run 1: 0.0/100 (raw overall 0/2296)
+Run 2: 0.0/100 (raw overall 0/2296)
+Run 3: 0.0/100 (raw overall 0/2296)
 
-Completed runs: 0/3
-Average final score: pending
+Completed runs: 3/3
+Average final score: 0.0/100

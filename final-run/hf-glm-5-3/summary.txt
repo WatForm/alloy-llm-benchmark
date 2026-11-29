@@ -1,9 +1,9 @@
 Model: hf-glm-5-3
 API model: zai-org/GLM-5.3:baseten
 
-Run 1: pending
-Run 2: pending
-Run 3: pending
+Run 1: 87.6/100 (raw overall 2130/2337)
+Run 2: 96.3/100 (raw overall 2274/2354)
+Run 3: 91.8/100 (raw overall 2168/2340)
 
-Completed runs: 0/3
-Average final score: pending
+Completed runs: 3/3
+Average final score: 91.9/100

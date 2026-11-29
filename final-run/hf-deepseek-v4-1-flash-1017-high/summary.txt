@@ -1,9 +1,9 @@
 Model: hf-deepseek-v4-1-flash-1017-high
 API model: deepseek-ai/DeepSeek-V4.1-Flash-1017:nebius
 
-Run 1: pending
-Run 2: pending
-Run 3: pending
+Run 1: 97.1/100 (raw overall 2278/2336)
+Run 2: 96.1/100 (raw overall 2261/2331)
+Run 3: 99.3/100 (raw overall 2299/2338)
 
-Completed runs: 0/3
-Average final score: pending
+Completed runs: 3/3
+Average final score: 97.5/100

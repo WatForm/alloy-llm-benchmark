@@ -1,9 +1,9 @@
 Model: hf-qwen3-8-max-medium
 API model: Qwen/Qwen3.8-2.4T-A95B:fireworks
 
-Run 1: pending
-Run 2: pending
-Run 3: pending
+Run 1: 86.6/100 (raw overall 2086/2373)
+Run 2: 95.5/100 (raw overall 2269/2385)
+Run 3: 91.7/100 (raw overall 2128/2332)
 
-Completed runs: 0/3
-Average final score: pending
+Completed runs: 3/3
+Average final score: 91.3/100

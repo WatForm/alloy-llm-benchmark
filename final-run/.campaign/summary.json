@@ -73,20 +73,35 @@
       ]
     },
     "gemini-3.1-flash-lite-medium": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 74.6,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "72.6",
+          "final_score_file": "gemini-3.1-flash-lite-medium/run-1/final_score.txt",
+          "raw_overall": "1665/2345",
           "run": 1,
-          "status": "pending"
+          "score": 72.5759195402,
+          "scores_file": "gemini-3.1-flash-lite-medium/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "75.2",
+          "final_score_file": "gemini-3.1-flash-lite-medium/run-2/final_score.txt",
+          "raw_overall": "1730/2337",
           "run": 2,
-          "status": "pending"
+          "score": 75.2405365595,
+          "scores_file": "gemini-3.1-flash-lite-medium/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "75.9",
+          "final_score_file": "gemini-3.1-flash-lite-medium/run-3/final_score.txt",
+          "raw_overall": "1753/2306",
           "run": 3,
-          "status": "pending"
+          "score": 75.8791244084,
+          "scores_file": "gemini-3.1-flash-lite-medium/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
@@ -223,20 +238,35 @@
       ]
     },
     "gpt-4o-mini": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 20.1,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "22.6",
+          "final_score_file": "gpt-4o-mini/run-1/final_score.txt",
+          "raw_overall": "476/2320",
           "run": 1,
-          "status": "pending"
+          "score": 22.5974179421,
+          "scores_file": "gpt-4o-mini/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "13.9",
+          "final_score_file": "gpt-4o-mini/run-2/final_score.txt",
+          "raw_overall": "322/2279",
           "run": 2,
-          "status": "pending"
+          "score": 13.9000586301,
+          "scores_file": "gpt-4o-mini/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "23.8",
+          "final_score_file": "gpt-4o-mini/run-3/final_score.txt",
+          "raw_overall": "481/2298",
           "run": 3,
-          "status": "pending"
+          "score": 23.7875258379,
+          "scores_file": "gpt-4o-mini/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
@@ -439,132 +469,237 @@
       ]
     },
     "hf-deepseek-v4-1-flash-1017-high": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 97.5,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "97.1",
+          "final_score_file": "hf-deepseek-v4-1-flash-1017-high/run-1/final_score.txt",
+          "raw_overall": "2278/2336",
           "run": 1,
-          "status": "pending"
+          "score": 97.1399425287,
+          "scores_file": "hf-deepseek-v4-1-flash-1017-high/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "96.1",
+          "final_score_file": "hf-deepseek-v4-1-flash-1017-high/run-2/final_score.txt",
+          "raw_overall": "2261/2331",
           "run": 2,
-          "status": "pending"
+          "score": 96.1298850575,
+          "scores_file": "hf-deepseek-v4-1-flash-1017-high/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "99.3",
+          "final_score_file": "hf-deepseek-v4-1-flash-1017-high/run-3/final_score.txt",
+          "raw_overall": "2299/2338",
           "run": 3,
-          "status": "pending"
+          "score": 99.3482758621,
+          "scores_file": "hf-deepseek-v4-1-flash-1017-high/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
     "hf-gemma-3-4b-it": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 0.0,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "0.0",
+          "final_score_file": "hf-gemma-3-4b-it/run-1/final_score.txt",
+          "raw_overall": "0/2296",
           "run": 1,
-          "status": "pending"
+          "score": 0.0,
+          "scores_file": "hf-gemma-3-4b-it/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "0.0",
+          "final_score_file": "hf-gemma-3-4b-it/run-2/final_score.txt",
+          "raw_overall": "0/2296",
           "run": 2,
-          "status": "pending"
+          "score": 0.0,
+          "scores_file": "hf-gemma-3-4b-it/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "0.0",
+          "final_score_file": "hf-gemma-3-4b-it/run-3/final_score.txt",
+          "raw_overall": "0/2296",
           "run": 3,
-          "status": "pending"
+          "score": 0.0,
+          "scores_file": "hf-gemma-3-4b-it/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
     "hf-glm-5-3": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 91.9,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "87.6",
+          "final_score_file": "hf-glm-5-3/run-1/final_score.txt",
+          "raw_overall": "2130/2337",
           "run": 1,
-          "status": "pending"
+          "score": 87.5882758621,
+          "scores_file": "hf-glm-5-3/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "96.3",
+          "final_score_file": "hf-glm-5-3/run-2/final_score.txt",
+          "raw_overall": "2274/2354",
           "run": 2,
-          "status": "pending"
+          "score": 96.2923461799,
+          "scores_file": "hf-glm-5-3/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "91.8",
+          "final_score_file": "hf-glm-5-3/run-3/final_score.txt",
+          "raw_overall": "2168/2340",
           "run": 3,
-          "status": "pending"
+          "score": 91.8201152499,
+          "scores_file": "hf-glm-5-3/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
     "hf-gpt-oss-20b-medium": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 22.9,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "23.5",
+          "final_score_file": "hf-gpt-oss-20b-medium/run-1/final_score.txt",
+          "raw_overall": "602/2302",
           "run": 1,
-          "status": "pending"
+          "score": 23.5379310345,
+          "scores_file": "hf-gpt-oss-20b-medium/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "18.2",
+          "final_score_file": "hf-gpt-oss-20b-medium/run-2/final_score.txt",
+          "raw_overall": "304/2269",
           "run": 2,
-          "status": "pending"
+          "score": 18.1890804598,
+          "scores_file": "hf-gpt-oss-20b-medium/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "27.0",
+          "final_score_file": "hf-gpt-oss-20b-medium/run-3/final_score.txt",
+          "raw_overall": "549/2280",
           "run": 3,
-          "status": "pending"
+          "score": 27.0,
+          "scores_file": "hf-gpt-oss-20b-medium/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
     "hf-kimi-k3-1-pro-medium": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 90.6,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "88.2",
+          "final_score_file": "hf-kimi-k3-1-pro-medium/run-1/final_score.txt",
+          "raw_overall": "2083/2311",
           "run": 1,
-          "status": "pending"
+          "score": 88.1711535304,
+          "scores_file": "hf-kimi-k3-1-pro-medium/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "92.8",
+          "final_score_file": "hf-kimi-k3-1-pro-medium/run-2/final_score.txt",
+          "raw_overall": "2153/2296",
           "run": 2,
-          "status": "pending"
+          "score": 92.847515213,
+          "scores_file": "hf-kimi-k3-1-pro-medium/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "90.6",
+          "final_score_file": "hf-kimi-k3-1-pro-medium/run-3/final_score.txt",
+          "raw_overall": "2060/2296",
           "run": 3,
-          "status": "pending"
+          "score": 90.6324712644,
+          "scores_file": "hf-kimi-k3-1-pro-medium/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
     "hf-qwen3-8-27b-medium": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 24.6,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "22.6",
+          "final_score_file": "hf-qwen3-8-27b-medium/run-1/final_score.txt",
+          "raw_overall": "549/2234",
           "run": 1,
-          "status": "pending"
+          "score": 22.6083025353,
+          "scores_file": "hf-qwen3-8-27b-medium/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "28.2",
+          "final_score_file": "hf-qwen3-8-27b-medium/run-2/final_score.txt",
+          "raw_overall": "620/2248",
           "run": 2,
-          "status": "pending"
+          "score": 28.2383271659,
+          "scores_file": "hf-qwen3-8-27b-medium/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "23.0",
+          "final_score_file": "hf-qwen3-8-27b-medium/run-3/final_score.txt",
+          "raw_overall": "539/2277",
           "run": 3,
-          "status": "pending"
+          "score": 22.9819150148,
+          "scores_file": "hf-qwen3-8-27b-medium/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
     "hf-qwen3-8-max-medium": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 91.3,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "86.6",
+          "final_score_file": "hf-qwen3-8-max-medium/run-1/final_score.txt",
+          "raw_overall": "2086/2373",
           "run": 1,
-          "status": "pending"
+          "score": 86.5747126437,
+          "scores_file": "hf-qwen3-8-max-medium/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "95.5",
+          "final_score_file": "hf-qwen3-8-max-medium/run-2/final_score.txt",
+          "raw_overall": "2269/2385",
           "run": 2,
-          "status": "pending"
+          "score": 95.5380541872,
+          "scores_file": "hf-qwen3-8-max-medium/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "91.7",
+          "final_score_file": "hf-qwen3-8-max-medium/run-3/final_score.txt",
+          "raw_overall": "2128/2332",
           "run": 3,
-          "status": "pending"
+          "score": 91.683045977,
+          "scores_file": "hf-qwen3-8-max-medium/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     }
   },
   "runs_per_model": 3,
-  "updated_at": "2026-11-28T21:24:15+08:00"
+  "updated_at": "2026-11-29T04:31:07+08:00"
 }

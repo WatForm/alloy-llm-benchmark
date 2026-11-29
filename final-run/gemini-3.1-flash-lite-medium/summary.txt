@@ -1,9 +1,9 @@
 Model: gemini-3.1-flash-lite-medium
 API model: gemini-3.1-flash-lite
 
-Run 1: pending
-Run 2: pending
-Run 3: pending
+Run 1: 72.6/100 (raw overall 1665/2345)
+Run 2: 75.2/100 (raw overall 1730/2337)
+Run 3: 75.9/100 (raw overall 1753/2306)
 
-Completed runs: 0/3
-Average final score: pending
+Completed runs: 3/3
+Average final score: 74.6/100

@@ -1,9 +1,9 @@
 Model: hf-kimi-k3-1-pro-medium
 API model: moonshotai/Kimi-K3.1-Pro:deepinfra
 
-Run 1: pending
-Run 2: pending
-Run 3: pending
+Run 1: 88.2/100 (raw overall 2083/2311)
+Run 2: 92.8/100 (raw overall 2153/2296)
+Run 3: 90.6/100 (raw overall 2060/2296)
 
-Completed runs: 0/3
-Average final score: pending
+Completed runs: 3/3
+Average final score: 90.6/100
