@@ -1,9 +1,9 @@
 Model: claude-haiku-5-5-medium
 API model: claude-haiku-5-5
 
-Run 1: pending
-Run 2: pending
-Run 3: pending
+Run 1: 85.0/100 (raw overall 1933/2313)
+Run 2: 85.5/100 (raw overall 2021/2313)
+Run 3: 90.3/100 (raw overall 2193/2333)
 
-Completed runs: 0/3
-Average final score: pending
+Completed runs: 3/3
+Average final score: 86.9/100

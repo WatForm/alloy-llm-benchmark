@@ -1,7 +1,7 @@
 Hugging Face API-reported costs and published-rate estimates (USD, 2026-11-28)
 Requests without a reported charge use token estimates when usage is available.
-Unpriced requests lack reported usage or supported pricing.
+Scope: saved attempts used in scoring, including syntax repairs.
 
-Run 1: $0.70908435 priced subtotal (priced requests = 85, API-reported = $0.70908435 across 85 requests, unpriced requests = 7)
-Run 2: $0.6760329 priced subtotal (priced requests = 77, API-reported = $0.6760329 across 77 requests, unpriced requests = 1)
-Run 3: $0.661358325 (priced requests = 81, API-reported = $0.661358325 across 81 requests)
+Run 1: $0.650737725 (priced requests = 82, API-reported = $0.650737725 across 82 requests)
+Run 2: $0.60748455 (priced requests = 73, API-reported = $0.60748455 across 73 requests)
+Run 3: $0.61263765 (priced requests = 78, API-reported = $0.61263765 across 78 requests)

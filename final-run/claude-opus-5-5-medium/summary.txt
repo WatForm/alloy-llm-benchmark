@@ -1,9 +1,9 @@
 Model: claude-opus-5-5-medium
 API model: claude-opus-5-5
 
-Run 1: pending
-Run 2: pending
-Run 3: pending
+Run 1: 99.0/100 (raw overall 2327/2378)
+Run 2: 99.9/100 (raw overall 2364/2365)
+Run 3: 98.7/100 (raw overall 2319/2372)
 
-Completed runs: 0/3
-Average final score: pending
+Completed runs: 3/3
+Average final score: 99.2/100

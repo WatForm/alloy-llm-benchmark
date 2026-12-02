@@ -1,0 +1,6 @@
+Anthropic API usage priced at published Standard rates (USD, 2026-11-28)
+Scope: saved attempts used in scoring, including syntax repairs.
+
+Run 1: $0.0378682 (priced requests = 43)
+Run 2: $0.0341902 (priced requests = 41)
+Run 3: $0.0423902 (priced requests = 41)

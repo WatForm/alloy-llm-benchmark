@@ -1,74 +1,134 @@
 {
   "models": {
     "claude-fable-5-2-medium": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 99.9,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "99.9",
+          "final_score_file": "claude-fable-5-2-medium/run-1/final_score.txt",
+          "raw_overall": "2326/2327",
           "run": 1,
-          "status": "pending"
+          "score": 99.8850574713,
+          "scores_file": "claude-fable-5-2-medium/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "99.9",
+          "final_score_file": "claude-fable-5-2-medium/run-2/final_score.txt",
+          "raw_overall": "2345/2346",
           "run": 2,
-          "status": "pending"
+          "score": 99.8850574713,
+          "scores_file": "claude-fable-5-2-medium/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "99.9",
+          "final_score_file": "claude-fable-5-2-medium/run-3/final_score.txt",
+          "raw_overall": "2359/2360",
           "run": 3,
-          "status": "pending"
+          "score": 99.8850574713,
+          "scores_file": "claude-fable-5-2-medium/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
     "claude-haiku-5-5-medium": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 86.9,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "85.0",
+          "final_score_file": "claude-haiku-5-5-medium/run-1/final_score.txt",
+          "raw_overall": "1933/2313",
           "run": 1,
-          "status": "pending"
+          "score": 84.9626436782,
+          "scores_file": "claude-haiku-5-5-medium/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "85.5",
+          "final_score_file": "claude-haiku-5-5-medium/run-2/final_score.txt",
+          "raw_overall": "2021/2313",
           "run": 2,
-          "status": "pending"
+          "score": 85.4948275862,
+          "scores_file": "claude-haiku-5-5-medium/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "90.3",
+          "final_score_file": "claude-haiku-5-5-medium/run-3/final_score.txt",
+          "raw_overall": "2193/2333",
           "run": 3,
-          "status": "pending"
+          "score": 90.2770689655,
+          "scores_file": "claude-haiku-5-5-medium/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
     "claude-opus-5-5-medium": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 99.2,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "99.0",
+          "final_score_file": "claude-opus-5-5-medium/run-1/final_score.txt",
+          "raw_overall": "2327/2378",
           "run": 1,
-          "status": "pending"
+          "score": 98.9724137931,
+          "scores_file": "claude-opus-5-5-medium/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "99.9",
+          "final_score_file": "claude-opus-5-5-medium/run-2/final_score.txt",
+          "raw_overall": "2364/2365",
           "run": 2,
-          "status": "pending"
+          "score": 99.8850574713,
+          "scores_file": "claude-opus-5-5-medium/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "98.7",
+          "final_score_file": "claude-opus-5-5-medium/run-3/final_score.txt",
+          "raw_overall": "2319/2372",
           "run": 3,
-          "status": "pending"
+          "score": 98.7425287356,
+          "scores_file": "claude-opus-5-5-medium/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
     "claude-sonnet-5-5-medium": {
-      "average_score": null,
-      "completed_runs": 0,
+      "average_score": 84.5,
+      "completed_runs": 3,
       "runs": [
         {
+          "display_score": "86.3",
+          "final_score_file": "claude-sonnet-5-5-medium/run-1/final_score.txt",
+          "raw_overall": "1989/2316",
           "run": 1,
-          "status": "pending"
+          "score": 86.2737356322,
+          "scores_file": "claude-sonnet-5-5-medium/run-1/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "81.4",
+          "final_score_file": "claude-sonnet-5-5-medium/run-2/final_score.txt",
+          "raw_overall": "1846/2330",
           "run": 2,
-          "status": "pending"
+          "score": 81.419137931,
+          "scores_file": "claude-sonnet-5-5-medium/run-2/scores.txt",
+          "status": "complete"
         },
         {
+          "display_score": "85.8",
+          "final_score_file": "claude-sonnet-5-5-medium/run-3/final_score.txt",
+          "raw_overall": "1962/2338",
           "run": 3,
-          "status": "pending"
+          "score": 85.7517241379,
+          "scores_file": "claude-sonnet-5-5-medium/run-3/scores.txt",
+          "status": "complete"
         }
       ]
     },
@@ -701,5 +761,5 @@
     }
   },
   "runs_per_model": 3,
-  "updated_at": "2026-11-29T04:31:07+08:00"
+  "updated_at": "2026-12-02T17:02:48+08:00"
 }

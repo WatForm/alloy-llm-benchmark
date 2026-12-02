@@ -1,9 +1,9 @@
 Model: claude-sonnet-5-5-medium
 API model: claude-sonnet-5-5
 
-Run 1: pending
-Run 2: pending
-Run 3: pending
+Run 1: 86.3/100 (raw overall 1989/2316)
+Run 2: 81.4/100 (raw overall 1846/2330)
+Run 3: 85.8/100 (raw overall 1962/2338)
 
-Completed runs: 0/3
-Average final score: pending
+Completed runs: 3/3
+Average final score: 84.5/100

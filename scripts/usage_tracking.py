@@ -1,12 +1,17 @@
 """Persist per-request token usage and summarize it by benchmark run."""
 
+from collections import defaultdict
 from collections.abc import Callable
 from datetime import datetime, timezone
 from decimal import Decimal
 import json
 import os
 from pathlib import Path
+import re
 from uuid import uuid4
+
+
+ATTEMPT_FILENAME = re.compile(r"(.+)\.attempt[0-9]+\.als")
 
 
 class UsageLogError(RuntimeError):
@@ -38,6 +43,41 @@ def record_start(usage_dir: Path, config: dict, output_file: Path) -> tuple[Path
     return path, record
 
 
+def scored_outputs(run_dir: Path, saved_tasks: set[str]) -> list[Path]:
+    attempts_by_task = defaultdict(list)
+    for path in run_dir.glob("*.als"):
+        match = ATTEMPT_FILENAME.fullmatch(path.name)
+        if match and match[1] in saved_tasks and path.is_file():
+            attempts_by_task[match[1]].append(path)
+
+    # Scoring uses the attempt history for syntax credit and accepts older
+    # runs that saved only the final output.
+    return [
+        output
+        for task in sorted(saved_tasks)
+        for output in attempts_by_task[task] or [run_dir / f"{task}.als"]
+    ]
+
+
+def request_for_output(output: Path, responses: list[dict]) -> dict | None:
+    if not responses:
+        return None
+
+    # A resumed run can reuse an attempt filename. The request that wrote
+    # the saved file is the last response whose request began before the write.
+    saved_at = output.stat().st_mtime
+    candidates = (
+        (datetime.fromisoformat(record["started_at"]).timestamp(), record)
+        for record in responses
+    )
+    match = max(
+        (candidate for candidate in candidates if candidate[0] <= saved_at),
+        key=lambda candidate: candidate[0],
+        default=None,
+    )
+    return match[1] if match else None
+
+
 def cost_report(
     root: Path,
     manifest: dict,
@@ -50,21 +90,28 @@ def cost_report(
 ) -> str:
     lines = [
         pricing_label,
-        "Unpriced requests lack reported usage or supported pricing.",
+        "Scope: saved attempts used in scoring, including syntax repairs.",
         "",
     ]
     for number in range(1, manifest["runs_per_model"] + 1):
         run_dir = root / model / f"run-{number}"
         tasks = manifest["description_names"]
         saved_tasks = {task for task in tasks if (run_dir / f"{task}.als").is_file()}
-        metered_tasks = set()
-        total = Decimal(0)
-        priced = 0
-        unpriced = 0
-        reported_requests = 0
-        reported_total = Decimal(0)
+        outputs = scored_outputs(run_dir, saved_tasks)
+        responses = defaultdict(list)
         for path in sorted((run_dir / usage_dir).glob("*.json")):
             record = json.loads(path.read_text(encoding="utf-8"))
+            if record["status"] not in {"started", "request_error"}:
+                responses[record["output_file"]].append(record)
+
+        total = Decimal(0)
+        priced = 0
+        reported_requests = 0
+        reported_total = Decimal(0)
+        for output in outputs:
+            record = request_for_output(output, responses[output.name])
+            if record is None:
+                continue
             amount = reported_price_record(record) if reported_price_record is not None else None
             if amount is not None:
                 reported_requests += 1
@@ -72,11 +119,9 @@ def cost_report(
             else:
                 amount = price_record(record)
             if amount is None:
-                unpriced += 1
                 continue
             priced += 1
             total += amount
-            metered_tasks.add(Path(record["output_file"]).stem.rsplit(".attempt", 1)[0])
 
         details = [f"priced requests = {priced}"]
         if reported_price_record is not None and priced:
@@ -85,18 +130,16 @@ def cost_report(
             if estimated_requests:
                 estimated_total = total - reported_total
                 details.append(f"estimated = ${estimated_total.normalize():f} across {estimated_requests} requests")
+        unpriced = len(outputs) - priced
         if unpriced:
-            details.append(f"unpriced requests = {unpriced}")
-        missing_usage = saved_tasks - metered_tasks
-        if missing_usage:
-            details.append(f"{len(missing_usage)} saved tasks without priced usage")
+            details.append(f"{unpriced} saved attempts without priced usage")
         incomplete = len(saved_tasks) != len(tasks)
         if incomplete:
             details.append(f"{len(saved_tasks)}/{len(tasks)} outputs saved")
         amount = "no priced usage yet"
         if priced:
             amount = f"${total.normalize():f}"
-            if incomplete or missing_usage or unpriced:
+            if incomplete or unpriced:
                 amount += " priced subtotal"
         lines.append(f"Run {number}: {amount} ({', '.join(details)})")
 

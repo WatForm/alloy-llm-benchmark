@@ -1,9 +1,9 @@
 Model: claude-fable-5-2-medium
 API model: claude-fable-5-2
 
-Run 1: pending
-Run 2: pending
-Run 3: pending
+Run 1: 99.9/100 (raw overall 2326/2327)
+Run 2: 99.9/100 (raw overall 2345/2346)
+Run 3: 99.9/100 (raw overall 2359/2360)
 
-Completed runs: 0/3
-Average final score: pending
+Completed runs: 3/3
+Average final score: 99.9/100

@@ -1,0 +1,10 @@
+Claude scoring: 12/12 runs done
+State: Complete
+
+Model                       Run 1           Run 2           Run 3
+claude-fable-5-2-medium     Done (99.9)     Done (99.9)     Done (99.9)
+claude-opus-5-5-medium      Done (99.0)     Done (99.9)     Done (98.7)
+claude-sonnet-5-5-medium    Done (86.3)     Done (81.4)     Done (85.8)
+claude-haiku-5-5-medium     Done (85.0)     Done (85.5)     Done (90.3)
+
+Updated 2026-12-02T17:02:58+08:00

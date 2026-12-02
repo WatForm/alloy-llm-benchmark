@@ -1,80 +1,196 @@
 {
   "jobs": {
     "claude-fable-5-2-medium/run-1": {
+      "completed_at": "2026-12-02T13:55:50+08:00",
+      "display_score": "99.9",
       "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.04,
       "generated_outputs": 29,
       "generation": "complete",
       "generation_elapsed_seconds": 33.495,
-      "started_at": "2026-11-28T10:58:38+08:00",
-      "status": "generated"
+      "raw_overall": "2326/2327",
+      "score": 99.8850574713,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 756.236,
+      "started_at": "2026-12-02T13:43:14+08:00",
+      "status": "complete"
     },
     "claude-fable-5-2-medium/run-2": {
+      "completed_at": "2026-12-02T14:59:13+08:00",
+      "display_score": "99.9",
       "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.055,
       "generated_outputs": 29,
       "generation": "complete",
       "generation_elapsed_seconds": 29.91,
-      "started_at": "2026-11-28T11:02:49+08:00",
-      "status": "generated"
+      "raw_overall": "2345/2346",
+      "score": 99.8850574713,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 969.331,
+      "started_at": "2026-12-02T14:43:03+08:00",
+      "status": "complete"
     },
     "claude-fable-5-2-medium/run-3": {
+      "completed_at": "2026-12-02T16:06:28+08:00",
+      "display_score": "99.9",
       "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.06,
       "generated_outputs": 29,
       "generation": "complete",
       "generation_elapsed_seconds": 30.206,
-      "started_at": "2026-11-28T11:06:40+08:00",
-      "status": "generated"
+      "raw_overall": "2359/2360",
+      "score": 99.8850574713,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 1069.196,
+      "started_at": "2026-12-02T15:48:38+08:00",
+      "status": "complete"
     },
     "claude-haiku-5-5-medium/run-1": {
+      "completed_at": "2026-12-02T14:43:03+08:00",
+      "display_score": "85.0",
       "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.055,
       "generated_outputs": 29,
       "generation": "complete",
       "generation_elapsed_seconds": 72.362,
-      "started_at": "2026-11-28T11:00:01+08:00",
-      "status": "generated"
+      "raw_overall": "1933/2313",
+      "score": 84.9626436782,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 1024.144,
+      "started_at": "2026-12-02T14:25:58+08:00",
+      "status": "complete"
     },
     "claude-haiku-5-5-medium/run-2": {
+      "completed_at": "2026-12-02T15:48:38+08:00",
+      "display_score": "85.5",
       "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.05,
       "generated_outputs": 29,
       "generation": "complete",
       "generation_elapsed_seconds": 70.131,
-      "started_at": "2026-11-28T11:04:10+08:00",
-      "status": "generated"
+      "raw_overall": "2021/2313",
+      "score": 85.4948275862,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 958.998,
+      "started_at": "2026-12-02T15:32:39+08:00",
+      "status": "complete"
+    },
+    "claude-haiku-5-5-medium/run-3": {
+      "completed_at": "2026-12-02T17:02:48+08:00",
+      "display_score": "90.3",
+      "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.055,
+      "generated_outputs": 29,
+      "generation": "complete",
+      "generation_elapsed_seconds": 82.641,
+      "raw_overall": "2193/2333",
+      "score": 90.2770689655,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 1194.984,
+      "started_at": "2026-12-02T16:42:52+08:00",
+      "status": "complete"
     },
     "claude-opus-5-5-medium/run-1": {
+      "completed_at": "2026-12-02T14:11:08+08:00",
+      "display_score": "99.0",
       "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.044,
       "generated_outputs": 29,
       "generation": "complete",
       "generation_elapsed_seconds": 29.649,
-      "started_at": "2026-11-28T10:59:12+08:00",
-      "status": "generated"
+      "raw_overall": "2327/2378",
+      "score": 98.9724137931,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 916.736,
+      "started_at": "2026-12-02T13:55:51+08:00",
+      "status": "complete"
     },
     "claude-opus-5-5-medium/run-2": {
+      "completed_at": "2026-12-02T15:16:24+08:00",
+      "display_score": "99.9",
       "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.056,
       "generated_outputs": 29,
       "generation": "complete",
       "generation_elapsed_seconds": 31.93,
-      "started_at": "2026-11-28T11:03:19+08:00",
-      "status": "generated"
+      "raw_overall": "2364/2365",
+      "score": 99.8850574713,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 1030.709,
+      "started_at": "2026-12-02T14:59:13+08:00",
+      "status": "complete"
     },
     "claude-opus-5-5-medium/run-3": {
-      "started_at": "2026-11-28T11:07:10+08:00",
-      "status": "running"
+      "completed_at": "2026-12-02T16:25:39+08:00",
+      "display_score": "98.7",
+      "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.051,
+      "generated_outputs": 29,
+      "generation": "complete",
+      "generation_elapsed_seconds": 23.619,
+      "raw_overall": "2319/2372",
+      "score": 98.7425287356,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 1150.455,
+      "started_at": "2026-12-02T16:06:28+08:00",
+      "status": "complete"
     },
     "claude-sonnet-5-5-medium/run-1": {
+      "completed_at": "2026-12-02T14:25:58+08:00",
+      "display_score": "86.3",
       "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.043,
       "generated_outputs": 29,
       "generation": "complete",
       "generation_elapsed_seconds": 19.583,
-      "started_at": "2026-11-28T10:59:42+08:00",
-      "status": "generated"
+      "raw_overall": "1989/2316",
+      "score": 86.2737356322,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 889.391,
+      "started_at": "2026-12-02T14:11:08+08:00",
+      "status": "complete"
     },
     "claude-sonnet-5-5-medium/run-2": {
+      "completed_at": "2026-12-02T15:32:38+08:00",
+      "display_score": "81.4",
       "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.049,
       "generated_outputs": 29,
       "generation": "complete",
       "generation_elapsed_seconds": 18.919,
-      "started_at": "2026-11-28T11:03:51+08:00",
-      "status": "generated"
+      "raw_overall": "1846/2330",
+      "score": 81.419137931,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 973.866,
+      "started_at": "2026-12-02T15:16:24+08:00",
+      "status": "complete"
+    },
+    "claude-sonnet-5-5-medium/run-3": {
+      "completed_at": "2026-12-02T16:42:52+08:00",
+      "display_score": "85.8",
+      "error": null,
+      "final_score": "complete",
+      "final_score_elapsed_seconds": 0.055,
+      "generated_outputs": 29,
+      "generation": "complete",
+      "generation_elapsed_seconds": 22.222,
+      "raw_overall": "1962/2338",
+      "score": 85.7517241379,
+      "scoring": "complete",
+      "scoring_elapsed_seconds": 1032.505,
+      "started_at": "2026-12-02T16:25:39+08:00",
+      "status": "complete"
     },
     "gemini-3.1-flash-lite-medium/run-1": {
       "completed_at": "2026-11-28T22:53:55+08:00",
@@ -996,5 +1112,5 @@
       "status": "complete"
     }
   },
-  "updated_at": "2026-11-29T04:31:07+08:00"
+  "updated_at": "2026-12-02T17:02:48+08:00"
 }

@@ -1,5 +1,5 @@
 Gemini API usage priced at published Standard paid-tier rates (USD, 2026-11-28)
-Unpriced requests lack reported usage or supported pricing.
+Scope: saved attempts used in scoring, including syntax repairs.
 
 Run 1: $1.429467 (priced requests = 29)
 Run 2: $1.399242 (priced requests = 29)

@@ -297,9 +297,11 @@ venv/bin/python scripts/final_costs.py
 
 Cost is calculated from each response's token counts at the published OpenAI
 Standard rates dated in the report. This includes cached reads, cache writes,
-and output tokens including reasoning. Each API attempt has its own record,
-including syntax repairs and retries. The report flags requests that lack
-usage or supported pricing and reports a subtotal when coverage is incomplete.
+and output tokens including reasoning. Across providers, the cost reports
+count the saved attempts used in scoring, including syntax repairs. The
+request logs also retain rejected, interrupted, and superseded requests for
+billing reconciliation. A subtotal indicates that the run has missing outputs
+or a saved attempt lacks priced usage.
 The figures are benchmark costs at public rates. Organization billing records
 can be used to reconcile aggregate charges separately.
 
