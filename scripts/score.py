@@ -1123,44 +1123,55 @@ def score_one_model(
                 f"[{model_name}] original=>output (general): scope_{scope} complete with {scope_valid}/{scope_max} valid"
             )
 
-    output_composat_instance_result = score_output_instances_against_reference(
-        model_name=model_name,
-        generated_model=normalized_generated if normalized_generated is not None else generated_model,
-        reference_model=normalized_reference if normalized_reference is not None else reference_model,
-        max_scope=composat_max_scope,
-        reference_counts_by_scope={
-            scope: len(xml_files) for scope, xml_files in composat_instances_by_scope.items()
-        },
-        scripts_dir=scripts_dir,
-        alloy_jar_620=alloy_jar_620,
-        composat_jar=composat_jar,
-        java8_bin=java8_bin,
-        java17_bin=java17_bin,
-        composat_tmpdir=composat_tmpdir,
-        generation_scope_floor=(normalized_scope_floor if normalized_generated is not None else 1),
-    )
-    progress(
-        f"[{model_name}] output=>original (CompoSAT) summary: "
-        f"{output_composat_instance_result['score']}/{output_composat_instance_result['max']}"
-    )
+    if final_syntax_valid:
+        output_composat_instance_result = score_output_instances_against_reference(
+            model_name=model_name,
+            generated_model=normalized_generated if normalized_generated is not None else generated_model,
+            reference_model=normalized_reference if normalized_reference is not None else reference_model,
+            max_scope=composat_max_scope,
+            reference_counts_by_scope={
+                scope: len(xml_files) for scope, xml_files in composat_instances_by_scope.items()
+            },
+            scripts_dir=scripts_dir,
+            alloy_jar_620=alloy_jar_620,
+            composat_jar=composat_jar,
+            java8_bin=java8_bin,
+            java17_bin=java17_bin,
+            composat_tmpdir=composat_tmpdir,
+            generation_scope_floor=(normalized_scope_floor if normalized_generated is not None else 1),
+        )
+        progress(
+            f"[{model_name}] output=>original (CompoSAT) summary: "
+            f"{output_composat_instance_result['score']}/{output_composat_instance_result['max']}"
+        )
 
-    output_general_instance_result = score_output_general_instances_against_reference(
-        model_name=model_name,
-        generated_model=normalized_generated if normalized_generated is not None else generated_model,
-        reference_model=normalized_reference if normalized_reference is not None else reference_model,
-        max_scope=general_max_scope,
-        reference_general_counts_by_scope={
-            scope: len(xml_files) for scope, xml_files in general_instances_by_scope.items()
-        },
-        scripts_dir=scripts_dir,
-        alloy_jar_620=alloy_jar_620,
-        java17_bin=java17_bin,
-        generation_scope_floor=(normalized_scope_floor if normalized_generated is not None else 1),
-    )
-    progress(
-        f"[{model_name}] output=>original (general) summary: "
-        f"{output_general_instance_result['score']}/{output_general_instance_result['max']}"
-    )
+        output_general_instance_result = score_output_general_instances_against_reference(
+            model_name=model_name,
+            generated_model=normalized_generated if normalized_generated is not None else generated_model,
+            reference_model=normalized_reference if normalized_reference is not None else reference_model,
+            max_scope=general_max_scope,
+            reference_general_counts_by_scope={
+                scope: len(xml_files) for scope, xml_files in general_instances_by_scope.items()
+            },
+            scripts_dir=scripts_dir,
+            alloy_jar_620=alloy_jar_620,
+            java17_bin=java17_bin,
+            generation_scope_floor=(normalized_scope_floor if normalized_generated is not None else 1),
+        )
+        progress(
+            f"[{model_name}] output=>original (general) summary: "
+            f"{output_general_instance_result['score']}/{output_general_instance_result['max']}"
+        )
+    else:
+        syntax_attempt_score["score"] = 0
+        skipped_instances = {
+            "score": 0,
+            "max": 0,
+            "by_scope": [],
+            "notes": ["Skipped because the final output failed Alloy 6 syntax checking."],
+        }
+        output_composat_instance_result = skipped_instances
+        output_general_instance_result = skipped_instances
 
     ringert_original_to_output_max = len(ringert_scopes)
     ringert_output_to_original_max = len(ringert_scopes)

@@ -1455,21 +1455,11 @@ Error
       scope_4: 0/1
       scope_5: 0/1
       scope_6: 0/1
-    CompoSAT instances from output model checked on original model: 2/7
-      scope_1: 2/2
-      scope_2: 0/1
-      scope_3: 0/1
-      scope_4: 0/1
-      scope_5: 0/1
-      scope_6: 0/1
-    Note: scope_2: discarded 1 duplicate CompoSAT instance(s).
-    Note: scope_3: discarded 1 duplicate CompoSAT instance(s).
-    General instances from output model checked on original model: 0/5
-      scope_1: 0/2
-      scope_2: 0/3
-    Note: scope_1: InstanceGenerator exited with code 1 (! # ( * @ Int NAME NUMBER STRING String ^ after all always before disj eventually fun historically iden int let lone no none once one pred seq set some steps sum this univ { } ~)
-    Note: scope_2: InstanceGenerator exited with code 1 (! # ( * @ Int NAME NUMBER STRING String ^ after all always before disj eventually fun historically iden int let lone no none once one pred seq set some steps sum this univ { } ~)
-  TOTAL: 2/40
+    CompoSAT instances from output model checked on original model: 0/0
+    Note: Skipped because the final output failed Alloy 6 syntax checking.
+    General instances from output model checked on original model: 0/0
+    Note: Skipped because the final output failed Alloy 6 syntax checking.
+  TOTAL: 0/28
 
 Model: ex_Arity
   Generated: /Users/nsmartinx/Projects/alloy-benchmark/alloy-llm-benchmark/final-run/gpt-4o-mini/run-2/ex_Arity.attempt3.als
@@ -3624,4 +3614,4 @@ Error
   TOTAL: 0/106
 
 ================================================================================
-OVERALL TOTAL: 322/2279
+OVERALL TOTAL: 320/2267

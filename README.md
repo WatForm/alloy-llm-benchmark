@@ -138,6 +138,9 @@ What this does for each model:
 6. runs CompoSAT on the output model for scopes `1..composat_max_scope`, then checks those instances against the original model (`output => original`),
 7. runs `InstanceGenerator` on the output model for scopes `1..general_max_scope`, then checks those instances against the original model (`output => original`).
 
+If the final output fails the Alloy 6 syntax check, the scorer skips all
+semantic checks and assigns the task zero points.
+
 Notes:
 1. Generated-side CompoSAT runs in scoring have a `120s` internal search budget per scope (`--time-limit 120`) and a `900s` external timeout. The internal budget lets CompoSAT finish and write an ensemble from candidates found so far; it is checked between operations, so the external limit remains a safety net. A hard timeout still scores as a generation failure.
 2. `InstanceGenerator` runs in scoring also has a `900s` timeout per scope.
@@ -274,7 +277,7 @@ The runner uses Java 17 for the existing syntax repair loop.
 
 ```bash
 export JAVA_HOME_17="$(/usr/libexec/java_home -v 17)"
-venv/bin/python scripts/final_run.py --generate-only --models gpt-6-luna-low
+venv/bin/python scripts/final_run.py --generate-only --models gpt-6-luna-medium
 ```
 
 Score the saved outputs later. Scoring uses Java 8 for CompoSAT and requires
@@ -286,7 +289,7 @@ export JAVA_HOME_8="$(/usr/libexec/java_home -v 1.8)"
 venv/bin/python scripts/final_run.py --score-only
 ```
 
-Each `final-run/gpt-6-luna-low/run-N/` contains the Alloy outputs and attempt files,
+Each `final-run/gpt-6-luna-medium/run-N/` contains the Alloy outputs and attempt files,
 the OpenAI request records in `openai_usage/`, and the scores after local
 scoring. Generation writes a line per run to the model-level `costs.txt`.
 Rebuild that file from the saved usage at any time after the runner exits.

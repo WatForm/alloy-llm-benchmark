@@ -1,9 +1,0 @@
-Model: gpt-6-luna-max
-API model: gpt-6-luna
-
-Run 1: 98.7/100 (raw overall 2304/2353)
-Run 2: 95.3/100 (raw overall 2229/2342)
-Run 3: 97.5/100 (raw overall 2281/2354)
-
-Completed runs: 3/3
-Average final score: 97.2/100

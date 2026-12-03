@@ -133,7 +133,7 @@
       ]
     },
     "gemini-3.1-flash-lite-medium": {
-      "average_score": 74.6,
+      "average_score": 74.3,
       "completed_runs": 3,
       "runs": [
         {
@@ -155,11 +155,11 @@
           "status": "complete"
         },
         {
-          "display_score": "75.9",
+          "display_score": "75.2",
           "final_score_file": "gemini-3.1-flash-lite-medium/run-3/final_score.txt",
-          "raw_overall": "1753/2306",
+          "raw_overall": "1732/2235",
           "run": 3,
-          "score": 75.8791244084,
+          "score": 75.1549864773,
           "scores_file": "gemini-3.1-flash-lite-medium/run-3/scores.txt",
           "status": "complete"
         }
@@ -298,24 +298,24 @@
       ]
     },
     "gpt-4o-mini": {
-      "average_score": 20.1,
+      "average_score": 19.7,
       "completed_runs": 3,
       "runs": [
         {
-          "display_score": "22.6",
+          "display_score": "21.7",
           "final_score_file": "gpt-4o-mini/run-1/final_score.txt",
-          "raw_overall": "476/2320",
+          "raw_overall": "467/2247",
           "run": 1,
-          "score": 22.5974179421,
+          "score": 21.6663834593,
           "scores_file": "gpt-4o-mini/run-1/scores.txt",
           "status": "complete"
         },
         {
-          "display_score": "13.9",
+          "display_score": "13.8",
           "final_score_file": "gpt-4o-mini/run-2/final_score.txt",
-          "raw_overall": "322/2279",
+          "raw_overall": "320/2267",
           "run": 2,
-          "score": 13.9000586301,
+          "score": 13.7707482853,
           "scores_file": "gpt-4o-mini/run-2/scores.txt",
           "status": "complete"
         },
@@ -326,72 +326,6 @@
           "run": 3,
           "score": 23.7875258379,
           "scores_file": "gpt-4o-mini/run-3/scores.txt",
-          "status": "complete"
-        }
-      ]
-    },
-    "gpt-6-luna-low": {
-      "average_score": 87.9,
-      "completed_runs": 3,
-      "runs": [
-        {
-          "display_score": "88.4",
-          "final_score_file": "gpt-6-luna-low/run-1/final_score.txt",
-          "raw_overall": "1990/2257",
-          "run": 1,
-          "score": 88.3662591432,
-          "scores_file": "gpt-6-luna-low/run-1/scores.txt",
-          "status": "complete"
-        },
-        {
-          "display_score": "91.1",
-          "final_score_file": "gpt-6-luna-low/run-2/final_score.txt",
-          "raw_overall": "2064/2311",
-          "run": 2,
-          "score": 91.0754440961,
-          "scores_file": "gpt-6-luna-low/run-2/scores.txt",
-          "status": "complete"
-        },
-        {
-          "display_score": "84.3",
-          "final_score_file": "gpt-6-luna-low/run-3/final_score.txt",
-          "raw_overall": "1997/2271",
-          "run": 3,
-          "score": 84.3030512017,
-          "scores_file": "gpt-6-luna-low/run-3/scores.txt",
-          "status": "complete"
-        }
-      ]
-    },
-    "gpt-6-luna-max": {
-      "average_score": 97.2,
-      "completed_runs": 3,
-      "runs": [
-        {
-          "display_score": "98.7",
-          "final_score_file": "gpt-6-luna-max/run-1/final_score.txt",
-          "raw_overall": "2304/2353",
-          "run": 1,
-          "score": 98.7275862069,
-          "scores_file": "gpt-6-luna-max/run-1/scores.txt",
-          "status": "complete"
-        },
-        {
-          "display_score": "95.3",
-          "final_score_file": "gpt-6-luna-max/run-2/final_score.txt",
-          "raw_overall": "2229/2342",
-          "run": 2,
-          "score": 95.3018120352,
-          "scores_file": "gpt-6-luna-max/run-2/scores.txt",
-          "status": "complete"
-        },
-        {
-          "display_score": "97.5",
-          "final_score_file": "gpt-6-luna-max/run-3/final_score.txt",
-          "raw_overall": "2281/2354",
-          "run": 3,
-          "score": 97.5336206897,
-          "scores_file": "gpt-6-luna-max/run-3/scores.txt",
           "status": "complete"
         }
       ]
@@ -628,7 +562,7 @@
       ]
     },
     "hf-gpt-oss-20b-medium": {
-      "average_score": 22.9,
+      "average_score": 22.6,
       "completed_runs": 3,
       "runs": [
         {
@@ -650,11 +584,11 @@
           "status": "complete"
         },
         {
-          "display_score": "27.0",
+          "display_score": "26.1",
           "final_score_file": "hf-gpt-oss-20b-medium/run-3/final_score.txt",
-          "raw_overall": "549/2280",
+          "raw_overall": "544/2239",
           "run": 3,
-          "score": 27.0,
+          "score": 26.0948275862,
           "scores_file": "hf-gpt-oss-20b-medium/run-3/scores.txt",
           "status": "complete"
         }
@@ -761,5 +695,5 @@
     }
   },
   "runs_per_model": 3,
-  "updated_at": "2026-12-02T17:02:48+08:00"
+  "updated_at": "2026-12-03T20:10:55+08:00"
 }

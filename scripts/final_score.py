@@ -16,6 +16,7 @@ COMPOSAT_WEIGHT = 0.50
 GENERAL_WEIGHT = 0.30
 
 MODEL_RE = re.compile(r"^Model: (.+)$")
+FINAL_SYNTAX_PREFIX = "  Final attempt syntax valid: "
 SYNTAX_RE = re.compile(r"^  Syntax attempts score: (\d+)/(\d+)")
 SCOPE_RE = re.compile(r"^\s+scope_(\d+): (\d+)/(\d+)")
 EFFECTIVE_SCOPE_RE = re.compile(r"\((?:evaluated|generated) at scope_(\d+) after normalization\)")
@@ -39,6 +40,7 @@ class ModelScore:
     components: dict[str, dict[int, ScopeScore]] = field(
         default_factory=lambda: {"ringert": {}, "composat": {}, "general": {}}
     )
+    final_syntax_valid: bool | None = None
 
 
 def component_from_line(line: str) -> str | None:
@@ -65,6 +67,10 @@ def parse_scores(path: Path) -> list[ModelScore]:
             continue
 
         if current_model is None:
+            continue
+
+        if line.startswith(FINAL_SYNTAX_PREFIX):
+            current_model.final_syntax_valid = line.removeprefix(FINAL_SYNTAX_PREFIX) == "yes"
             continue
 
         syntax_match = SYNTAX_RE.match(line)
@@ -112,12 +118,16 @@ def component_fraction(model: ModelScore, component: str) -> float:
 
 
 def model_final_score(model: ModelScore) -> float:
+    syntax = syntax_fraction(model)
+    if model.final_syntax_valid is False or syntax == 0:
+        return 0.0
+
     semantic_fraction = (
         RINGERT_WEIGHT * component_fraction(model, "ringert")
         + COMPOSAT_WEIGHT * component_fraction(model, "composat")
         + GENERAL_WEIGHT * component_fraction(model, "general")
     )
-    return SYNTAX_WEIGHT * syntax_fraction(model) + SEMANTIC_WEIGHT * semantic_fraction
+    return SYNTAX_WEIGHT * syntax + SEMANTIC_WEIGHT * semantic_fraction
 
 
 def final_score(models: list[ModelScore]) -> float:

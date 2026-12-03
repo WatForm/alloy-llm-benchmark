@@ -3,7 +3,7 @@ API model: openai/gpt-oss-20b:deepinfra
 
 Run 1: 23.5/100 (raw overall 602/2302)
 Run 2: 18.2/100 (raw overall 304/2269)
-Run 3: 27.0/100 (raw overall 549/2280)
+Run 3: 26.1/100 (raw overall 544/2239)
 
 Completed runs: 3/3
-Average final score: 22.9/100
+Average final score: 22.6/100

@@ -25,11 +25,6 @@ MODEL_CONFIGS = {
         "provider": "openai",
         "api_model": "gpt-4o-mini-2024-07-18",
     },
-    "gpt-6-luna-low": {
-        "provider": "openai",
-        "api_model": "gpt-6-luna",
-        "reasoning_effort": "low",
-    },
     "gpt-6.2-astra-medium": {
         "provider": "openai",
         "api_model": "gpt-6.2-astra",
@@ -49,11 +44,6 @@ MODEL_CONFIGS = {
         "provider": "openai",
         "api_model": "gpt-6-luna",
         "reasoning_effort": "medium",
-    },
-    "gpt-6-luna-max": {
-        "provider": "openai",
-        "api_model": "gpt-6-luna",
-        "reasoning_effort": "max",
     },
 
     # OpenAI GPT-5.6 supports: none, low, medium, high, xhigh, max.

@@ -1,6 +1,0 @@
-OpenAI API usage priced at published Standard rates (USD, 2026-11-27)
-Scope: saved attempts used in scoring, including syntax repairs.
-
-Run 1: $0.01398674 (priced requests = 34)
-Run 2: $0.01425324 (priced requests = 33)
-Run 3: $0.016260115 (priced requests = 38)

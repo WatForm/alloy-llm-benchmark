@@ -31,7 +31,7 @@
     "sets1",
     "singlyLinkedList"
   ],
-  "input_sha256": "da1dd5b8ffbc225088f5934a8e63abe15df7f94789d12ab4f860813282617f20",
+  "input_sha256": "41d038d305d02f297c2d7816d890c2c1335d506395c685916c9d0c1978fe50e1",
   "model_config_history": {
     "hf-deepseek-v4-1-flash-1017-high": [
       {
@@ -346,16 +346,6 @@
       "api_model": "gpt-4o-mini-2024-07-18",
       "provider": "openai"
     },
-    "gpt-6-luna-low": {
-      "api_model": "gpt-6-luna",
-      "provider": "openai",
-      "reasoning_effort": "low"
-    },
-    "gpt-6-luna-max": {
-      "api_model": "gpt-6-luna",
-      "provider": "openai",
-      "reasoning_effort": "max"
-    },
     "gpt-6-luna-medium": {
       "api_model": "gpt-6-luna",
       "provider": "openai",
@@ -423,11 +413,9 @@
   },
   "model_configs_hashed_separately": true,
   "models": [
-    "gpt-6-luna-low",
     "gpt-6.2-astra-medium",
     "gpt-6.2-sol-medium",
     "gpt-6.1-terra-medium",
-    "gpt-6-luna-max",
     "claude-fable-5-2-medium",
     "claude-opus-5-5-medium",
     "claude-sonnet-5-5-medium",
